@@ -1,7 +1,13 @@
 {
-  "numero": 9,
-  "nombre": "prueba 9",
-  "novedades": "Pista de kart de Algarrobo y karts que saltan y derrapan, ataques insignia en la Pelea, Guerra en tercera persona, sastrería nueva, gestos de cada personaje en La Pulenta y la Carta, pasto y árboles con viento, Gran Golf con mapa al azar, CPU más vivas y textos más cortos. También se arregla la mancha negra de la onda de golpe.",
+  "numero": 10,
+  "nombre": "prueba 10",
+  "novedades": "Tablero nuevo: la mina Chuquicamata, con tronadura al fondo del rajo. Pista nueva: Kart Valdiviano, con sol, lluvia y noche. También se arreglan las calles sin suelo del kart de Algarrobo.",
+  "parche": {
+    "base": 9,
+    "url": "https://raw.githubusercontent.com/sebacondeza/chileanparty-desktop/main/parches/10.pck",
+    "sha256": "b73701f0492fed4e73a38ac3e25ab1334abab254f751fd95cca6756d50531d18",
+    "bytes": 46072916
+  },
   "windows": {
     "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/latest/download/ChileanParty-Instalar.exe",
     "bytes": 1371755814
