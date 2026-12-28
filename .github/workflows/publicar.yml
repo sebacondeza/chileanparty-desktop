@@ -1,0 +1,41 @@
+# Con las partes del juego que llegan a la rama «subida»: arma el instalador, lo instala y abre el juego en un Windows de verdad,
+# y si todo anda lo deja como descarga (Release). Lo que se vio queda en la rama «prueba».
+name: Publicar
+on:
+  push:
+    branches: [subida]
+    paths: [nombre.txt]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unir y revisar
+        shell: bash
+        run: mkdir juego && cat partes/p.* > juego.tar.xz && sha256sum -c suma.txt && 7z x -so juego.tar.xz | 7z x -si -ttar -ojuego > /dev/null && rm -rf juego.tar.xz partes && ls -l juego/ChileanParty
+      - name: Armar el instalador
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc /Q "/DNOMBRE=$((Get-Content nombre.txt) -replace 'prueba', 'prueba ')" "/DNUMERO=$((Get-Content nombre.txt) -replace '\D', '')" .github\instalador.iss
+          if ($LASTEXITCODE) { throw 'No se armó el instalador' }
+          Remove-Item -Recurse juego; Get-Item ChileanParty-Instalar.exe
+      - name: Instalar y abrir el juego
+        shell: pwsh
+        run: ./.github/probar/probar.ps1
+      - name: Guardar lo que se vio en la rama «prueba»
+        if: always()
+        shell: bash
+        run: |
+          rm -rf /tmp/v && mkdir /tmp/v && cp -r visto /tmp/v/ && cd /tmp/v && git init -q -b prueba
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Prueba en Windows" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prueba
+      - name: Publicar
+        shell: bash
+        run: gh release create "$(cat nombre.txt)" ChileanParty-Instalar.exe --target main --title "Chilean Party $(cat nombre.txt) para Windows" --notes "Instalador para Windows 10 u 11 de 64 bits. sha256 $(sha256sum ChileanParty-Instalar.exe | cut -d' ' -f1)"
+        env:
+          GH_TOKEN: ${{ github.token }}
