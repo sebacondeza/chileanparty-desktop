@@ -1,1 +1,1 @@
-{"numero": 11, "nombre": "de mentira 2", "novedades": "Prueba de la actualización.", "parche": {"base": 9, "url": "http://localhost:8000/11.pck", "sha256": "3a5c2be7d7f469bec5bb64fc9d62dcd9812ac27c2df66827176950bf6c646a44", "bytes": 1880}}
+{"numero": 16, "nombre": "de mentira 2", "novedades": "Prueba de la actualización.", "parche": {"base": 14, "url": "http://localhost:8000/11.pck", "sha256": "4ba10b98d260fce42f3cd3cbaf71874caf4f4971355c7030bbe541b85f5dcecf", "bytes": 1880}}

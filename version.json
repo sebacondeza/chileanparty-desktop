@@ -1,15 +1,15 @@
 {
-  "numero": 12,
-  "nombre": "prueba 12",
-  "novedades": "Dos minijuegos nuevos: Regata en el Calle-Calle, de a dos por bote, con olas, volcadas y lobos marinos, y Terremoto en el súper, donde llenas el carro mientras tiembla y tienes que alcanzar a pagar. La Regata trae su propia canción, y los eventos inesperados también tienen la suya.",
+  "numero": 14,
+  "nombre": "prueba 14",
+  "novedades": "Tres pistas de kart nuevas: La Serena, Puerto Montt y Valparaíso. En las siete pistas los obstáculos se rompen al chocarlos y vuelven a los 10 segundos. Cada personaje hace su propio gesto al empezar su turno. Pingüinos y colectivo nuevos en Algarrobo, transiciones nuevas, Hexagonía y saltar la cuerda mejorados, y gestos en La Pulenta y Carta pa' la Reina. El control ahora sirve en la escena de victoria y en las opciones. Además, lo que ya estaba en Android: la veta madre de Chuquicamata, un lobo marino y K.O. distintos en cada tablero, y muchos arreglos.",
   "parche": {
     "base": 9,
-    "url": "https://raw.githubusercontent.com/sebacondeza/chileanparty-desktop/main/parches/12.pck",
-    "sha256": "ed5847b1b18b34b01babec2ba014f272b71c2af4190f9370eac827f79c1bb868",
-    "bytes": 87095440
+    "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba14/parche.pck",
+    "sha256": "b024f0c2062eb94611961c8d89fd4a52b73168eb91fa22d5cf85bed2ce2c61a0",
+    "bytes": 130892100
   },
   "windows": {
     "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/latest/download/ChileanParty-Instalar.exe",
-    "bytes": 1371755814
+    "bytes": 1413063347
   }
 }
