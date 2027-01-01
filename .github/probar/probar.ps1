@@ -30,4 +30,4 @@ Abre 'kart' "$video" "$local ir=practica mg=kartalg cpu=1 seg=60,90 fotos=$v/kar
 Stop-Process $web -ErrorAction SilentlyContinue
 Get-Content visto/resumen.txt
 $t = (Get-Content visto/baja.txt, visto/nuevo.txt -Raw) -join "`n"
-if ($t -notmatch 'numero=15 base=14 webrtc=true' -or $t -notmatch 'quedo: Listo' -or $t -notmatch 'numero=16 base=14') { throw 'La actualización no funcionó' }
+if ($t -notmatch 'numero=16 base=15 webrtc=true' -or $t -notmatch 'quedo: Listo' -or $t -notmatch 'numero=17 base=15') { throw 'La actualización no funcionó' }
