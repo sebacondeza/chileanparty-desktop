@@ -1,0 +1,287 @@
+﻿2027-01-02 00:39:29.762   Log opened. (Time zone: UTC+00:00)
+2027-01-02 00:39:29.762   Setup version: Inno Setup version 6.7.1
+2027-01-02 00:39:29.762   Original Setup EXE: D:\a\chileanparty-desktop\chileanparty-desktop\ChileanParty-Instalar.exe
+2027-01-02 00:39:29.762   Setup command line: /SL5="$7008C,3467863,900608,D:\a\chileanparty-desktop\chileanparty-desktop\ChileanParty-Instalar.exe" /origen=http://127.0.0.1:8123/juego.ini /version=http://127.0.0.1:8123/version.json /LOG=D:\a\chileanparty-desktop\chileanparty-desktop\visto\1.log
+2027-01-02 00:39:29.762   Windows version: 10.0.26100
+2027-01-02 00:39:29.762   Windows architecture: x64 (64-bit)
+2027-01-02 00:39:29.762   Machine types supported by system: x86 x64
+2027-01-02 00:39:29.762   User privileges: Administrative
+2027-01-02 00:39:29.794   Administrative install mode: No
+2027-01-02 00:39:29.794   Install mode root key: HKEY_CURRENT_USER
+2027-01-02 00:39:29.794   64-bit install mode: Yes
+2027-01-02 00:39:29.796   RedirectionGuard status for current process: Enabled in enforcing mode
+2027-01-02 00:39:29.798   Created protected temporary directory: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp
+2027-01-02 00:39:29.818   -- DLL function import --
+2027-01-02 00:39:29.818   Function and DLL name: GdiplusStartup@gdiplus.dll
+2027-01-02 00:39:29.818   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.842   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.842   -- DLL function import --
+2027-01-02 00:39:29.842   Function and DLL name: GdipCreateFromHDC@gdiplus.dll
+2027-01-02 00:39:29.842   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.842   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.842   -- DLL function import --
+2027-01-02 00:39:29.842   Function and DLL name: GdipDeleteGraphics@gdiplus.dll
+2027-01-02 00:39:29.842   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.842   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.842   -- DLL function import --
+2027-01-02 00:39:29.842   Function and DLL name: GdipSetInterpolationMode@gdiplus.dll
+2027-01-02 00:39:29.842   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.842   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.842   -- DLL function import --
+2027-01-02 00:39:29.842   Function and DLL name: GdipSetPixelOffsetMode@gdiplus.dll
+2027-01-02 00:39:29.842   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.842   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.842   -- DLL function import --
+2027-01-02 00:39:29.842   Function and DLL name: GdipSetTextRenderingHint@gdiplus.dll
+2027-01-02 00:39:29.842   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.842   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.842   -- DLL function import --
+2027-01-02 00:39:29.842   Function and DLL name: GdipLoadImageFromFile@gdiplus.dll
+2027-01-02 00:39:29.842   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.842   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.842   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipCreateBitmapFromScan0@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipGetImageGraphicsContext@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipDisposeImage@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipGetImageWidth@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipGetImageHeight@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipDrawImageRectRectI@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipNewPrivateFontCollection@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipPrivateAddFontFile@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipCreateFontFamilyFromName@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipCreateFont@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipCreateStringFormat@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipSetStringFormatAlign@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipSetStringFormatTrimming@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipCreateSolidFill@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipDeleteBrush@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipFillRectangleI@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GdipDrawString@gdiplus.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdiplus.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: CreateCompatibleDC@gdi32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdi32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: CreateCompatibleBitmap@gdi32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdi32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: SelectObject@gdi32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdi32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: BitBlt@gdi32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: gdi32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: AlphaBlend@msimg32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: msimg32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GetDC@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: ReleaseDC@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GetCursorPos@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: ScreenToClient@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GetForegroundWindow@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: SetTimer@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: KillTimer@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: PostMessageW@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: PeekMessageW@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: TranslateMessage@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: DispatchMessageW@user32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: user32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:29.844   -- DLL function import --
+2027-01-02 00:39:29.844   Function and DLL name: GetTickCount@kernel32.dll
+2027-01-02 00:39:29.844   Importing the DLL function. Dest DLL name: kernel32.dll
+2027-01-02 00:39:29.844   Successfully imported the DLL function. Delay loaded? No
+2027-01-02 00:39:30.363   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\logo.png
+2027-01-02 00:39:30.473   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\boton.png
+2027-01-02 00:39:30.478   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\boton_h.png
+2027-01-02 00:39:30.482   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\boton_no.png
+2027-01-02 00:39:30.486   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\barra.png
+2027-01-02 00:39:30.492   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\barra_f.png
+2027-01-02 00:39:30.496   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\franja.png
+2027-01-02 00:39:30.569   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\marca_si.png
+2027-01-02 00:39:30.571   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\marca_no.png
+2027-01-02 00:39:30.639   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\bangers.ttf
+2027-01-02 00:39:30.642   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\nunito.ttf
+2027-01-02 00:39:30.883   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\cuadro0.jpg
+2027-01-02 00:39:31.016   Dibujar 20 veces: 47 ms
+2027-01-02 00:39:31.339   Downloading temporary file from http://127.0.0.1:8123/juego.ini: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\juego.ini
+2027-01-02 00:39:31.339   Download is not using basic authentication
+2027-01-02 00:39:33.521   No se pudo leer la última versión: Error interno: Worker thread terminated unexpectedly with exception: Error sending data: (12029) A connection with the server could not be established
+2027-01-02 00:39:33.525   No hay conexión. No se pudo buscar la última versión del juego. Revisa tu internet y vuelve a intentarlo.
+2027-01-02 00:39:41.864   Downloading temporary file from http://127.0.0.1:8123/juego.ini: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\juego.ini
+2027-01-02 00:39:41.864   Download is not using basic authentication
+2027-01-02 00:39:41.880   Downloading temporary file from http://127.0.0.1:8123/juego.7z.001: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:39:41.880   Download is not using basic authentication
+2027-01-02 00:39:43.747   Verification successful.
+2027-01-02 00:39:43.749   Downloading temporary file from http://127.0.0.1:8123/juego.7z.002: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:39:43.749   Download is not using basic authentication
+2027-01-02 00:39:45.600   Verification successful.
+2027-01-02 00:39:45.600   Downloading temporary file from http://127.0.0.1:8123/juego.7z.003: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:39:45.600   Download is not using basic authentication
+2027-01-02 00:39:47.025   Parte 3, intento 1: Error interno: Worker thread terminated unexpectedly with exception: Error reading data: (12030) The connection with the server was terminated abnormally
+2027-01-02 00:39:48.525   Downloading temporary file from http://127.0.0.1:8123/juego.7z.003: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:39:48.525   Download is not using basic authentication
+2027-01-02 00:39:50.550   Parte 3, intento 2: Error interno: Worker thread terminated unexpectedly with exception: Error sending data: (12029) A connection with the server could not be established
+2027-01-02 00:39:50.552   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\cuadro1.jpg
+2027-01-02 00:39:53.557   Downloading temporary file from http://127.0.0.1:8123/juego.7z.003: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:39:53.557   Download is not using basic authentication
+2027-01-02 00:39:55.565   Parte 3, intento 3: Error interno: Worker thread terminated unexpectedly with exception: Error sending data: (12029) A connection with the server could not be established
+2027-01-02 00:39:58.966   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\cuadro2.jpg
+2027-01-02 00:40:00.059   Downloading temporary file from http://127.0.0.1:8123/juego.7z.003: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:40:00.059   Download is not using basic authentication
+2027-01-02 00:40:02.062   Parte 3, intento 4: Error interno: Worker thread terminated unexpectedly with exception: Error sending data: (12029) A connection with the server could not be established
+2027-01-02 00:40:08.063   Downloading temporary file from http://127.0.0.1:8123/juego.7z.003: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:40:08.063   Download is not using basic authentication
+2027-01-02 00:40:10.079   Parte 3, intento 5: Error interno: Worker thread terminated unexpectedly with exception: Error sending data: (12029) A connection with the server could not be established
+2027-01-02 00:40:10.079   Se cortó la bajada. Lo que ya bajó queda guardado: al reintentar sigue desde ahí.
+2027-01-02 00:40:13.813   Downloading temporary file from http://127.0.0.1:8123/juego.7z.003: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:40:13.815   Download is not using basic authentication
+2027-01-02 00:40:20.469   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\cuadro3.jpg
+2027-01-02 00:40:23.001   Parte 3, intento 1: Descarga cancelada
+2027-01-02 00:40:35.390   Downloading temporary file from http://127.0.0.1:8123/juego.7z.003: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:40:35.390   Download is not using basic authentication
+2027-01-02 00:40:37.247   Verification successful.
+2027-01-02 00:40:37.247   Downloading temporary file from http://127.0.0.1:8123/juego.7z.004: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:40:37.249   Download is not using basic authentication
+2027-01-02 00:40:39.103   Verification successful.
+2027-01-02 00:40:39.135   Downloading temporary file from http://127.0.0.1:8123/juego.7z.005: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:40:39.135   Download is not using basic authentication
+2027-01-02 00:40:40.983   Verification successful.
+2027-01-02 00:40:40.985   Downloading temporary file from http://127.0.0.1:8123/juego.7z.006: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:40:40.985   Download is not using basic authentication
+2027-01-02 00:40:42.048   Extracting temporary file: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\cuadro4.jpg
+2027-01-02 00:40:42.838   Verification successful.
+2027-01-02 00:40:42.840   Downloading temporary file from http://127.0.0.1:8123/juego.7z.007: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parte.bin
+2027-01-02 00:40:42.840   Download is not using basic authentication
+2027-01-02 00:40:43.216   Verification successful.
+2027-01-02 00:40:43.244   Starting the installation process.
+2027-01-02 00:40:43.250   Directory for uninstall files: C:\Users\runneradmin\AppData\Local\Programs\Chilean Party
+2027-01-02 00:40:43.250   Creating new uninstall log: C:\Users\runneradmin\AppData\Local\Programs\Chilean Party\unins000.dat
+2027-01-02 00:40:43.252   -- File entry --
+2027-01-02 00:40:43.252   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Chilean Party\unins000.exe
+2027-01-02 00:40:43.252   Non-default bitness: 32-bit
+2027-01-02 00:40:43.381   Time stamp of our file: 2027-01-02 00:39:29.359
+2027-01-02 00:40:43.381   Installing the file.
+2027-01-02 00:40:43.403   Successfully installed the file.
+2027-01-02 00:40:43.405   -- Archive entry --
+2027-01-02 00:40:43.405   Archive extraction mode: Using is7z.dll
+2027-01-02 00:40:43.405   is7z.dll Decoder 25.01 : Igor Pavlov
+2027-01-02 00:40:43.405   Start extracting archive C:\Users\runneradmin\AppData\Local\Programs\Chilean Party\descarga\juego.7z.001 to C:\Users\runneradmin\AppData\Local\Programs\Chilean Party. Recurse subdirs? Yes
+2027-01-02 00:40:43.405   -- File entry --
+2027-01-02 00:40:43.405   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Chilean Party\ChileanParty.pck
+2027-01-02 00:40:43.407   Time stamp of our file: 2027-01-02 00:39:12.783
+2027-01-02 00:40:43.407   Installing the file.
+2027-01-02 00:40:43.510   Successfully installed the file.
+2027-01-02 00:40:43.510   -- File entry --
+2027-01-02 00:40:43.510   Dest filename: C:\Users\runneradmin\AppData\Local\Programs\Chilean Party\ChileanParty.exe
+2027-01-02 00:40:43.510   Time stamp of our file: 2024-04-01 07:00:26.610
+2027-01-02 00:40:43.510   Installing the file.
+2027-01-02 00:40:43.514   Successfully installed the file.
+2027-01-02 00:40:43.514   Successfully extracted the archive.
+2027-01-02 00:40:43.514   -- Icon entry --
+2027-01-02 00:40:43.514   Dest filename: C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Chilean Party.lnk
+2027-01-02 00:40:43.514   Creating the icon.
+2027-01-02 00:40:43.527   Successfully created the icon.
+2027-01-02 00:40:43.553   -- Icon entry --
+2027-01-02 00:40:43.554   Dest filename: C:\Users\runneradmin\Desktop\Chilean Party.lnk
+2027-01-02 00:40:43.554   Creating the icon.
+2027-01-02 00:40:43.560   Successfully created the icon.
+2027-01-02 00:40:43.584   Saving uninstall information.
+2027-01-02 00:40:43.584   Creating new uninstall key: HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\{7C1B0F0E-5B7C-4C53-9E0E-CA11EA9A27D5}_is1
+2027-01-02 00:40:43.584   Writing uninstall key values.
+2027-01-02 00:40:43.584   Detected previous administrative 64-bit install? No
+2027-01-02 00:40:43.584   Detected previous administrative 32-bit install? No
+2027-01-02 00:40:43.600   Installation process succeeded.
+2027-01-02 00:40:43.617   Downloading temporary file from http://127.0.0.1:8123/version.json: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\version.json
+2027-01-02 00:40:43.617   Download is not using basic authentication
+2027-01-02 00:40:43.622   Actualización 17: http://127.0.0.1:8123/p.pck
+2027-01-02 00:40:43.628   Downloading temporary file from http://127.0.0.1:8123/p.pck: C:\Users\RUNNER~1\AppData\Local\Temp\is-QISDN9B6KO.tmp\parche.pck
+2027-01-02 00:40:43.629   Download is not using basic authentication
+2027-01-02 00:40:47.163   Verification successful.
+2027-01-02 00:40:47.165   Need to restart Windows? No
+2027-01-02 00:40:59.968   Deinitializing Setup.
+2027-01-02 00:40:59.986   Log closed.
