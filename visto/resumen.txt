@@ -1,0 +1,4 @@
+desde GitHub : 139 s
+idéntico
+se abrió el juego: True
+cambiado: 5ec7b330a915a2cefe27d14c3133e34e8e5285c091d6c491ff0a32da8ffc348e *b.exe
