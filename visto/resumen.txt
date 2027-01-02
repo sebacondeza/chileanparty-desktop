@@ -1,0 +1,19 @@
+partes guardadas al cortarse: 2
+responde con la conexión callada: True True
+con ventana : salida 0
+
+    Directory: C:\Users\runneradmin\AppData\Local\Programs\Chilean Party
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---            4/1/2024  7:00 AM          65536 ChileanParty.exe
+-a---            1/2/2027 12:22 AM      130000000 ChileanParty.pck
+-a---            1/2/2027 12:24 AM          51513 unins000.dat
+-a---            1/2/2027 12:23 AM        5019494 unins000.exe
+
+
+acceso : True
+parche : parche de mentira {"base": 16, "numero": 17}
+desinstalado : 0, queda carpeta: True
+en silencio : salida 0
+en silencio quedó: True
