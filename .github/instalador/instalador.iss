@@ -48,6 +48,7 @@ type
   TEntrada = record ver, aviso, sin1, sin2: Longword; end;
   TCaja = record x, y, w, h: Single; end;
   TPunto = record x, y: Integer; end;
+  TMensaje = record w, m, a, b, t: Longword; x, y: Integer; end;
 
 function GdiplusStartup(var t: Longword; var e: TEntrada; s: Longword): Integer; external 'GdiplusStartup@gdiplus.dll stdcall';
 function GdipCreateFromHDC(dc: Longword; var g: Longword): Integer; external 'GdipCreateFromHDC@gdiplus.dll stdcall';
@@ -84,6 +85,9 @@ function GetForegroundWindow: Longword; external 'GetForegroundWindow@user32.dll
 function SetTimer(w, id, ms, f: Longword): Longword; external 'SetTimer@user32.dll stdcall';
 function KillTimer(w, id: Longword): Boolean; external 'KillTimer@user32.dll stdcall';
 function PostMessage(w, m, a, b: Longword): Boolean; external 'PostMessageW@user32.dll stdcall';
+function PeekMessage(var m: TMensaje; w, a, b, q: Longword): Boolean; external 'PeekMessageW@user32.dll stdcall';
+function TranslateMessage(var m: TMensaje): Boolean; external 'TranslateMessage@user32.dll stdcall';
+function DispatchMessage(var m: TMensaje): Longword; external 'DispatchMessageW@user32.dll stdcall';
 function GetTickCount: Longword; external 'GetTickCount@kernel32.dll stdcall';
 
 const
@@ -94,7 +98,7 @@ var
   Estado, Sobre, Cuadro, Mezcla, AnchoV, AltoV: Integer;
   Lienzo: TBitmapImage;
   FondoA, FondoB, Reloj: Longword;
-  Logo, Boton, BotonH, BotonNo, Barra, BarraF, Franja, MarcaSi, MarcaNo, Letras1, Letras2, FTit, FBot, FTxt, FMin, AlIzq, AlCen, AlDer: Longword;
+  Logo, Boton, BotonH, BotonNo, Barra, BarraF, Franja, MarcaSi, MarcaNo, Letras1, Letras2, FTit, FBot, FTxt, FMin, AlIzq, AlParr, AlCen, AlDer: Longword;
   Escala, Avance, Visto, Rapidez: Extended;
   Hecho, Total, MideN, Cuenta: Int64;
   MideT, CambioT, ReintentoT: Longword;
@@ -130,6 +134,17 @@ var a, b: Longword; { parte: qué fracción del ancho se ve, de izquierda a dere
 begin
   GdipGetImageWidth(im, a); GdipGetImageHeight(im, b);
   GdipDrawImageRectRectI(g, im, Px(x), Px(y), Round(Px(w) * parte), Px(h), 0, 0, Round(a * parte), b, 2, 0, 0, 0);
+end;
+
+procedure PoneBarra(g: Longword);
+var a, b: Longword; n, punta, sp: Integer; { el brochazo termina siempre en pelos de brocha, no en un corte recto }
+begin
+  GdipGetImageWidth(Barra, a); GdipGetImageHeight(Barra, b); punta := Px(64); sp := Round(64 * a / 892.0); n := Round(Px(892) * Visto);
+  if n <= punta then GdipDrawImageRectRectI(g, Barra, Px(34), Px(511), n, Px(32), a - sp, 0, sp, b, 2, 0, 0, 0)
+  else begin
+    GdipDrawImageRectRectI(g, Barra, Px(34), Px(511), n - punta, Px(32), 0, 0, Round((n - punta) * a / Px(892)), b, 2, 0, 0, 0);
+    GdipDrawImageRectRectI(g, Barra, Px(34) + n - punta, Px(511), punta, Px(32), a - sp, 0, sp, b, 2, 0, 0, 0);
+  end;
 end;
 
 procedure Escribe(g, letra, alin: Longword; s: String; x, y, w, h: Integer; rgb: Longword);
@@ -190,20 +205,20 @@ begin
   if Mezcla > 0 then AlphaBlend(dc, 0, 0, AnchoV, Px(540), FondoB, 0, 0, AnchoV, Px(540), Longword(Mezcla) shl 16);
   GdipCreateFromHDC(dc, g); GdipSetInterpolationMode(g, 7); GdipSetPixelOffsetMode(g, 4); GdipSetTextRenderingHint(g, 4);
   GdipCreateSolidFill(Color(255, $0A0D2C), b); GdipFillRectangleI(g, b, 0, Px(538), AnchoV, AltoV - Px(538)); GdipDeleteBrush(b);
-  Pone(g, Franja, 0, 436, 960, 180, 1);
+  Pone(g, Franja, 0, 430, 960, 180, 1);
   Pone(g, Logo, 16, 8, 384, 90, 1);
   if (Estado = BAJANDO) or (Estado = INSTALANDO) then begin
-    if Estado = INSTALANDO then Escribe(g, FTit, AlIzq, 'Instalando', 34, 462, 600, 44, BLANCO)
-    else if Cancelado then Escribe(g, FTit, AlIzq, 'Cancelando', 34, 462, 600, 44, BLANCO)
-    else if ReintentoT > 0 then Escribe(g, FTit, AlIzq, 'Se cortó internet, reintentando', 34, 462, 600, 44, BLANCO)
-    else Escribe(g, FTit, AlIzq, 'Bajando ' + JuegoNombre, 34, 462, 600, 44, BLANCO);
-    Escribe(g, FTit, AlDer, Format('%d %%', [Integer(Trunc(Visto * 100 + 0.001))]), 726, 462, 200, 44, AMARILLO);
-    Pone(g, BarraF, 34, 508, 892, 32, 1);
-    if Visto > 0.004 then Pone(g, Barra, 34, 508, 892, 32, Visto);
+    if Estado = INSTALANDO then Escribe(g, FTit, AlIzq, 'Instalando', 34, 466, 600, 44, BLANCO)
+    else if Cancelado then Escribe(g, FTit, AlIzq, 'Cancelando', 34, 466, 600, 44, BLANCO)
+    else if ReintentoT > 0 then Escribe(g, FTit, AlIzq, 'Se cortó internet, reintentando', 34, 466, 600, 44, BLANCO)
+    else Escribe(g, FTit, AlIzq, 'Bajando ' + JuegoNombre, 34, 466, 600, 44, BLANCO);
+    Escribe(g, FTit, AlDer, Format('%d %%', [Integer(Trunc(Visto * 100 + 0.001))]), 726, 466, 200, 44, AMARILLO);
+    Pone(g, BarraF, 34, 511, 892, 32, 1);
+    if Visto > 0.004 then PoneBarra(g);
     if Estado = BAJANDO then begin
-      Escribe(g, FTxt, AlIzq, Detalle, 34, 550, 640, 26, GRIS);
-      Escribe(g, FTxt, AlDer, 'Cancelar', 826, 550, 100, 26, Enlace(4)); if BtnSalir.Focused then Subraya(g, 862, 573, 62);
-    end else Escribe(g, FTxt, AlIzq, 'Falta poco: se están dejando los archivos en tu PC.', 34, 550, 640, 26, GRIS);
+      Escribe(g, FTxt, AlIzq, Detalle, 34, 552, 640, 26, GRIS);
+      Escribe(g, FTxt, AlDer, 'Cancelar', 826, 552, 100, 26, Enlace(4)); if BtnSalir.Focused then Subraya(g, 862, 575, 62);
+    end else Escribe(g, FTxt, AlIzq, 'Falta poco: se están dejando los archivos en tu PC.', 34, 552, 640, 26, GRIS);
   end else begin
     if Buscando then Pone(g, BotonNo, 26, 482, 290, 78, 1) else if Sobre = 1 then Pone(g, BotonH, 22, 480, 298, 82, 1) else Pone(g, Boton, 26, 482, 290, 78, 1);
     Escribe(g, FBot, AlCen, TextoBoton, 26, 499, 272, 50, BLANCO);
@@ -213,7 +228,7 @@ begin
       Escribe(g, FTxt, AlDer, 'Cerrar', 826, 524, 100, 26, Enlace(4)); if BtnSalir.Focused then Subraya(g, 878, 547, 46);
     end else if Estado = FALLA then begin
       Escribe(g, FTit, AlIzq, TxtFalla, 340, 472, 590, 44, AMARILLO);
-      Escribe(g, FTxt, AlIzq, TxtFalla2, 340, 514, 586, 50, GRIS);
+      Escribe(g, FTxt, AlParr, TxtFalla2, 340, 512, 586, 50, GRIS);
       Escribe(g, FTxt, AlDer, 'Cambiar carpeta', 766, 560, 160, 26, Enlace(2)); if BtnCarpeta.Focused then Subraya(g, 808, 583, 116);
     end else begin
       Escribe(g, FTxt, AlIzq, 'Queda en  ' + WizardDirValue, 340, 480, 440, 26, BLANCO);
@@ -229,8 +244,16 @@ begin
 end;
 
 { ---------- qué versión hay y bajarla ---------- }
+{ Mientras baja, Inno Setup no atiende la ventana: hay que hacerlo a mano para que se mueva y responda al mouse }
+procedure Atiende;
+var m: TMensaje; n: Integer;
+begin
+  if not Interfaz then Exit;
+  n := 0; while (n < 50) and PeekMessage(m, 0, 0, 0, 1) do begin TranslateMessage(m); DispatchMessage(m); n := n + 1; end;
+end;
+
 function AlBajarChico(const Url, FileName: String; const Progress, ProgressMax: Int64): Boolean;
-begin Result := not Salir; end;
+begin Atiende; Result := not Salir; end;
 
 function Averigua: Boolean;
 begin
@@ -264,7 +287,7 @@ begin
     if Rapidez < 0 then Rapidez := 0;
     Cuenta := Hecho; MideT := t;
   end;
-  Result := not Cancelado;
+  Atiende; Result := not Cancelado;
 end;
 
 function LibreEn(dir: String): Int64;
@@ -315,7 +338,8 @@ begin
         if Cancelado then begin Estado := INICIO; Dibuja; Exit; end;
         if intento >= 5 then begin Avisa('Se cortó la bajada', 'Lo que ya bajó queda guardado: al reintentar sigue desde ahí.'); Exit; end;
         ReintentoT := 1; Rapidez := 0; Hecho := MideN; Cuenta := Hecho;
-        t := GetTickCount; while GetTickCount - t < Longword(intento * 1500) do begin Dibuja; Sleep(50); end;
+        t := GetTickCount; while GetTickCount - t < Longword(intento * 1500) do begin Atiende; if Cancelado then Break; Sleep(15); end;
+        if Cancelado then begin Estado := INICIO; Dibuja; Exit; end;
         MideT := GetTickCount;
       end;
     end;
@@ -343,7 +367,7 @@ begin
     k := Pos('"parches"', s); if k = 0 then Exit; Delete(s, 1, k);
     while (Pos('"base"', s) > 0) and (Dato(s, 'base', 1) <> IntToStr(JuegoBase)) do Delete(s, 1, Pos('"base"', s) + 5);
     if Pos('"base"', s) = 0 then Exit;
-    url := Dato(s, 'url', 1); Log('Actualización ' + IntToStr(num) + ': ' + url);
+    Delete(s, 1, Pos('"base"', s) - 1); url := Dato(s, 'url', 1); Log('Actualización ' + IntToStr(num) + ': ' + url);
     DownloadTemporaryFile(url, 'parche.pck', Dato(s, 'sha256', 1), nil);
     ForceDirectories(dir); DeleteFile(dir + 'parche.pck');
     if RenameFile(ExpandConstant('{tmp}\parche.pck'), dir + 'parche.pck') then SaveStringToFile(dir + 'parche.json', Format('{"base": %d, "numero": %d}', [JuegoBase, num]), False);
@@ -452,7 +476,7 @@ begin
   GdipNewPrivateFontCollection(Letras1); GdipPrivateAddFontFile(Letras1, ExpandConstant('{tmp}\bangers.ttf')); GdipCreateFontFamilyFromName('Bangers', Letras1, fa);
   GdipNewPrivateFontCollection(Letras2); GdipPrivateAddFontFile(Letras2, ExpandConstant('{tmp}\nunito.ttf')); GdipCreateFontFamilyFromName('Nunito CP', Letras2, fb);
   GdipCreateFont(fa, 31 * Escala, 0, 2, FTit); GdipCreateFont(fa, 38 * Escala, 0, 2, FBot); GdipCreateFont(fb, 16 * Escala, 0, 2, FTxt); GdipCreateFont(fb, 14 * Escala, 0, 2, FMin);
-  GdipCreateStringFormat($1000, 0, AlIzq); GdipSetStringFormatTrimming(AlIzq, 5); GdipCreateStringFormat($1000, 0, AlCen); GdipSetStringFormatAlign(AlCen, 1); GdipCreateStringFormat($1000, 0, AlDer); GdipSetStringFormatAlign(AlDer, 2);
+  GdipCreateStringFormat($1000, 0, AlIzq); GdipSetStringFormatTrimming(AlIzq, 5); GdipCreateStringFormat(0, 0, AlParr); GdipCreateStringFormat($1000, 0, AlCen); GdipSetStringFormatAlign(AlCen, 1); GdipCreateStringFormat($1000, 0, AlDer); GdipSetStringFormatAlign(AlDer, 2);
   WizardForm.ClientWidth := AnchoV; WizardForm.ClientHeight := AltoV; WizardForm.Caption := 'Chilean Party';
   WizardForm.OuterNotebook.Anchors := []; WizardForm.OuterNotebook.Align := alNone; WizardForm.OuterNotebook.Left := -6000;
   WizardForm.Bevel.Anchors := []; WizardForm.Bevel.Left := -6000;

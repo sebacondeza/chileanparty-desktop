@@ -11,13 +11,13 @@ Get-Content paquete/juego.ini
 # 1. sin conexión
 $p = Abre '1.log'; $h = Ventana; Start-Sleep 8; [void][V]::SetForegroundWindow($h); Foto $h '1-sin-conexion'
 # 2. vuelve la conexión, se cae a la mitad y después sigue
-$s = Servidor 14 60000000; Start-Sleep 2; Mouse $h 150 520 $true; Start-Sleep 7; Foto $h '2-se-corta'; Start-Sleep 30; Foto $h '2-fallo'
+$s = Servidor 14 60000000; Start-Sleep 2; Mouse $h 150 520 $true; Start-Sleep 7; Foto $h '2-se-corta'; Start-Sleep 22; Foto $h '2-fallo'
 $antes = (Get-ChildItem "$app\descarga").Count; Dice "partes guardadas al cortarse: $antes"
-$s = Servidor 14 0; Start-Sleep 2; Mouse $h 150 520 $true; Start-Sleep 2; Foto $h '3-sigue'; Start-Sleep 1; Mouse $h 890 560 $false; Foto $h '3-cancelar'; Mouse $h 890 560 $true; Start-Sleep 2; Foto $h '4-inicio'
+$s = Servidor 14 '0 15000000'; Start-Sleep 2; Mouse $h 150 520 $true; Start-Sleep 5; Foto $h '3-sigue'; Dice "responde con la conexión callada: $((Get-Process -Name ChileanParty-Instalar* | ForEach-Object Responding) -join ' ')"; Start-Sleep 1; Mouse $h 890 560 $false; Foto $h '3-cancelar'; Mouse $h 890 560 $true; Start-Sleep 7; Foto $h '4-inicio'
 Mouse $h 150 520 $false; Foto $h '4-inicio-encima'; Mouse $h 400 522 $true; Start-Sleep 1; Foto $h '4-sin-acceso'; Mouse $h 400 522 $true
 Mouse $h 860 490 $true; Start-Sleep 3; $b2 = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $bm = New-Object Drawing.Bitmap $b2.Width, $b2.Height; [Drawing.Graphics]::FromImage($bm).CopyFromScreen(0, 0, 0, 0, $bm.Size); $bm.Save("$raiz\visto\4-carpeta.png"); [Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
 Mouse $h 150 520 $true
-for ($i = 0; $i -lt 20; $i++) { Start-Sleep -Milliseconds 700; Foto $h ('5-baja-{0:d2}' -f $i) }
+for ($i = 0; $i -lt 22; $i++) { Start-Sleep -Milliseconds 700; Foto $h ('5-baja-{0:d2}' -f $i) }
 Start-Sleep 4; Foto $h '6-listo'; Mouse $h 905 535 $true; Final $p 'con ventana' 20
 Dice (Get-ChildItem $app | Out-String)
 Dice "acceso : $(Test-Path "$([Environment]::GetFolderPath('Desktop'))\Chilean Party.lnk")"
