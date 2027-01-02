@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cual: [chica, completa]
+        cual: ${{ fromJSON(contains(github.event.head_commit.message, '[completa]') && '["chica","completa"]' || '["chica"]') }}  # la completa tarda media hora
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
@@ -22,9 +22,10 @@ jobs:
           choco upgrade innosetup -y --no-progress | Select-Object -Last 6
           $iscc = Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe", "$env:ProgramFiles\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue | Sort-Object { $_.VersionInfo.ProductVersion } | Select-Object -Last 1
           "$iscc $($iscc.VersionInfo.ProductVersion)"
+          & $iscc /Q /Fde-verdad .github\instalador\instalador.iss; if ($LASTEXITCODE) { throw 'No se armó el de verdad' }
           & $iscc /Q /DPRUEBA .github\instalador\instalador.iss
           if ($LASTEXITCODE) { throw 'No se armó el instalador' }
-          Get-Item ChileanParty-Instalar.exe
+          Get-Item *.exe
       - name: Probar
         shell: pwsh
         run: ./.github/instalador/${{ matrix.cual }}.ps1

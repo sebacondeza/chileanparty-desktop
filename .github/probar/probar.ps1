@@ -3,7 +3,9 @@ $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force visto | Out-Null
 $v = (Resolve-Path visto).Path -replace '\\', '/'
 $datos = "$env:APPDATA\Godot\app_userdata\Chilean Party"
-$i = Start-Process ./ChileanParty-Instalar.exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /TASKS=escritorio' -Wait -PassThru
+$srv = Start-Process python -ArgumentList '.github/instalador/servidor.py paquete 8123 300' -PassThru -WindowStyle Hidden; Start-Sleep 2
+$i = Start-Process ./Instalar-prueba.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /LOG=$v/instalador.log /origen=http://127.0.0.1:8123/juego.ini /version=http://127.0.0.1:8123/no" -Wait -PassThru
+Stop-Process $srv; Remove-Item Instalar-prueba.exe
 $exe = "$env:LOCALAPPDATA\Programs\Chilean Party\ChileanParty.exe"
 if (-not (Test-Path $exe)) { $exe = "$env:ProgramFiles\Chilean Party\ChileanParty.exe" }
 "instalador : $($i.ExitCode), en $exe" | Tee-Object visto/resumen.txt

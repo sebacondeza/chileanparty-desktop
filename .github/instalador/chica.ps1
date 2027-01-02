@@ -26,7 +26,9 @@ if ((Get-FileHash "$app\ChileanParty.pck").Hash -ne (Get-FileHash falso/ChileanP
 # 3. desinstalar y en silencio
 $u = Start-Process "$app\unins000.exe" -ArgumentList '/VERYSILENT' -PassThru -Wait; Start-Sleep 3; Dice "desinstalado : $($u.ExitCode), queda: $(Get-ChildItem $app -Recurse -ErrorAction SilentlyContinue | ForEach-Object Name)"
 Stop-Process $s; $s = Servidor 200 0; Start-Sleep 1
-$p = Abre '7.log /VERYSILENT /SUPPRESSMSGBOXES'; Final $p 'en silencio' 90; Dice "en silencio quedó: $(Test-Path $app\ChileanParty.pck)"
+# con base 15 y el version.json de verdad: tiene que bajar de GitHub la actualización real
+(Get-Content paquete/juego.ini) -replace '^base=16', 'base=15' | Set-Content paquete/juego.ini
+$p = Start-Process ./ChileanParty-Instalar.exe -ArgumentList "/origen=${web}juego.ini /LOG=$raiz\visto\7.log /VERYSILENT /SUPPRESSMSGBOXES" -PassThru; Final $p 'en silencio' 120; Dice "actualización de GitHub: $((Get-Item $d/parche.pck).Length) $(Get-Content $d/parche.json)"; Dice "en silencio quedó: $(Test-Path $app\ChileanParty.pck)"
 # 4. pantalla al 150 %, actualizando
 Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction SilentlyContinue
 $p = Abre '8.log /escala=150'; $h = Ventana; Start-Sleep 4; Foto $h '8-grande'; [V]::SetForegroundWindow($h); [Windows.Forms.SendKeys]::SendWait('{TAB}{TAB}'); Start-Sleep 1; Foto $h '8-teclado'; Stop-Process $p -Force
