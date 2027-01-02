@@ -1,0 +1,14 @@
+instalador : 0, en C:\Users\runneradmin\AppData\Local\Programs\Chilean Party\ChileanParty.exe
+
+    Directory: C:\Users\runneradmin\AppData\Roaming\Godot\app_userdata\Chilean Party
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---            1/2/2027  6:30 PM             26 parche.json
+-a---            1/2/2027  6:30 PM       52192868 parche.pck
+
+
+{"base": 16, "numero": 19}
+inicio : anduvo
+ruleta : anduvo
+
