@@ -20,6 +20,15 @@ jobs:
           mkdir web; for n in $(ls parches | sed 's/\.[0-9]*$//' | sort -u); do cat parches/$n.[0-9]* > web/$n.pck; done
           tr -d '\r' < suma.txt > /tmp/suma.txt; (cd web && sha256sum -c /tmp/suma.txt)
           sed 's#"url": "[^"]*/\(parche[0-9]*\.pck\)"#"url": "http://127.0.0.1:8123/\1"#' version.json > web/version.json; cat web/version.json
+          # el instalador dice el nombre de la versión que trae juego.ini: el juego completo es el mismo, pero queda con el nombre nuevo (UTF-16, para los tildes)
+          curl -sSfL --retry 5 -o viejo.ini "https://github.com/${{ github.repository }}/releases/latest/download/juego.ini"
+          python - <<'P'
+          import json, re
+          b = open('viejo.ini', 'rb').read(); t = b.decode('utf-16' if b[:2] == b'\xff\xfe' else 'utf-8').replace('\r\n', '\n')
+          n = json.load(open('version.json', encoding='utf-8'))['nombre']
+          t = re.sub(r'(?m)^nombre=.*$', lambda _: 'nombre=' + n, t)
+          open('web/juego.ini', 'wb').write(b'\xff\xfe' + t.replace('\n', '\r\n').encode('utf-16-le'))
+          P
       - name: Instalar, abrir y mirar
         shell: pwsh
         run: ./.github/probar/actualizacion.ps1
@@ -32,6 +41,9 @@ jobs:
           git add -A && git commit -qm "Prueba en Windows" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prueba
       - name: Publicar
         shell: bash
-        run: n=$(tr -d '\r\n' < actualizacion.txt) && gh release create "$n" web/*.pck --latest=false --target main --title "Chilean Party $n para Windows (actualización)" --notes "Esto lo bajan solos el juego y el instalador. Para instalar, usa la última versión completa."
+        run: |
+          t=$(tr -d '\r\n' < actualizacion.txt); n=$(python -c "import json,sys; sys.stdout.buffer.write(json.load(open('version.json', encoding='utf-8'))['nombre'].encode())")
+          gh release create "$t" web/*.pck --latest=false --target main --title "$n (actualización para Windows)" --notes "Esto lo bajan solos el juego y el instalador. Para instalar, usa [la última versión completa](https://github.com/${{ github.repository }}/releases/latest)."
+          v=$(gh api "repos/${{ github.repository }}/releases/latest" --jq .tag_name); gh release upload "$v" web/juego.ini --clobber
         env:
           GH_TOKEN: ${{ github.token }}

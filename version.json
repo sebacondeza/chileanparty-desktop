@@ -1,29 +1,29 @@
 {
-  "numero": 18,
-  "nombre": "prueba 18",
-  "novedades": "Al entrar a una sala en línea, el juego prueba las rutas disponibles y elige la mejor, y si anda mal jugando vuelve a buscar. El ping ya no sube de mentira mientras un equipo carga. Hay un tutorial nuevo en «Cómo jugar», en el menú de inicio. La primera vez que abres el juego te pregunta si buscas los mejores gráficos para tu equipo. En línea todos necesitan la prueba 18. De la 17: subida nueva a King Egg con práctica contra muñecos y CPU que pelean mejor, y partidas en línea que no se desordenan si se corta la conexión. De la 16: presentación nueva en La Pulenta y Carta pa' la Reina.",
+  "numero": 19,
+  "nombre": "La Ruleta Curá Update",
+  "novedades": "La ruleta curá: minijuego nuevo de casino, con una bolita que no siempre cae donde debe. El concurso del Chacal: cantan todos al micrófono y el más desafinado cae por la trampilla. Kart Araucano: pista nueva en Arauco, y la de Algarrobo hecha de nuevo. En la bóveda ahora se corre hacia los láseres, y los azules se pasan deslizándose. King Egg tiene escalera nueva y gana el que le hace más daño. A combo y patá trae series más largas, un ataque propio por personaje y un remate final. Hay golpes de verdad en Chauchas en el lote, física nueva en Hexagonía y vibración en todos los minijuegos. En los karts, Bolones y la micro puedes ladear el teléfono. El botón Y del control explica cada objeto y la cámara del tablero ya no se queda pegada. Haciendo la cimarra y Laberinto del viñedo salen del sorteo. En línea todos necesitan esta versión.",
   "parche": {
     "base": 14,
-    "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba18/parche14.pck",
-    "sha256": "320d253608798869b230eb0be4223e97cac042c61f6d84064e1e3da2178cafb7",
-    "bytes": 375355896
+    "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/ruleta-cura/parche14.pck",
+    "sha256": "780d7841eaa5f5aeebbb476027d2be187d7833a4bb10bee20db1744b80406345",
+    "bytes": 407530560
   },
   "windows": {
     "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/latest/download/ChileanParty-Instalar.exe",
-    "bytes": 1474560912
+    "bytes": 1507648088
   },
   "parches": [
     {
       "base": 14,
-      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba18/parche14.pck",
-      "sha256": "320d253608798869b230eb0be4223e97cac042c61f6d84064e1e3da2178cafb7",
-      "bytes": 375355896
+      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/ruleta-cura/parche14.pck",
+      "sha256": "780d7841eaa5f5aeebbb476027d2be187d7833a4bb10bee20db1744b80406345",
+      "bytes": 407530560
     },
     {
       "base": 16,
-      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba18/parche16.pck",
-      "sha256": "c8cc9443f45b962c66e3f1d9feb2a2418ff1605be430a811e0f0e789a02e5ea7",
-      "bytes": 19105692
+      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/ruleta-cura/parche16.pck",
+      "sha256": "3e8ee604884bed5bc06ac52c8fc1bf0c7c90d6b33d1803bb176d9108b6c4c932",
+      "bytes": 52192868
     }
   ]
 }
