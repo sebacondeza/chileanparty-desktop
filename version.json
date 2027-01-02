@@ -1,9 +1,29 @@
 {
-  "numero": 9,
-  "nombre": "prueba 9",
-  "novedades": "Pista de kart de Algarrobo y karts que saltan y derrapan, ataques insignia en la Pelea, Guerra en tercera persona, sastrería nueva, gestos de cada personaje en La Pulenta y la Carta, pasto y árboles con viento, Gran Golf con mapa al azar, CPU más vivas y textos más cortos. También se arregla la mancha negra de la onda de golpe.",
+  "numero": 17,
+  "nombre": "prueba 17",
+  "novedades": "La pelea contra King Egg estrena una subida nueva, más oscura, con práctica contra muñecos y CPU que pelean mejor. En línea con internet lento, tu personaje responde al tiro y los demás ya no van a saltos. Si se corta la conexión, la partida sigue pareja para todos. El anfitrión ahora maneja bien su kart. Los entrenadores de PokeBox caminan hasta su puesto. La invitación para tus amigos lleva a la página nueva. En línea todos necesitan la prueba 17. De la 16: presentación nueva en La Pulenta y Carta pa' la Reina y ojos de los personajes corregidos. De la 15: Carrera a la chilena, A combo y patá, dos micros nuevas, mascotas, gráficos que se eligen solos y luz y agua nuevas en los tableros.",
+  "parche": {
+    "base": 14,
+    "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba17/parche14.pck",
+    "sha256": "06d0701ba1f639f93c1887dc22cc43107e4bf648c8ebe1c469bf0fbb7cec25c0",
+    "bytes": 375168380
+  },
   "windows": {
     "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/latest/download/ChileanParty-Instalar.exe",
-    "bytes": 0
-  }
+    "bytes": 1474351572
+  },
+  "parches": [
+    {
+      "base": 14,
+      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba17/parche14.pck",
+      "sha256": "06d0701ba1f639f93c1887dc22cc43107e4bf648c8ebe1c469bf0fbb7cec25c0",
+      "bytes": 375168380
+    },
+    {
+      "base": 16,
+      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba17/parche16.pck",
+      "sha256": "55f0fb89cecf3342596cc31f53efdf057b01ff511c8b7b2ea1d877c67282c770",
+      "bytes": 18896352
+    }
+  ]
 }

@@ -3,7 +3,9 @@ $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force visto | Out-Null
 $v = (Resolve-Path visto).Path -replace '\\', '/'
 $datos = "$env:APPDATA\Godot\app_userdata\Chilean Party"
-$i = Start-Process ./ChileanParty-Instalar.exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /TASKS=escritorio' -Wait -PassThru
+$srv = Start-Process python -ArgumentList '.github/instalador/servidor.py paquete 8123 300' -PassThru -WindowStyle Hidden; Start-Sleep 2
+$i = Start-Process ./Instalar-prueba.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /LOG=$v/instalador.log /origen=http://127.0.0.1:8123/juego.ini /version=http://127.0.0.1:8123/no" -Wait -PassThru
+Stop-Process $srv; Remove-Item Instalar-prueba.exe
 $exe = "$env:LOCALAPPDATA\Programs\Chilean Party\ChileanParty.exe"
 if (-not (Test-Path $exe)) { $exe = "$env:ProgramFiles\Chilean Party\ChileanParty.exe" }
 "instalador : $($i.ExitCode), en $exe" | Tee-Object visto/resumen.txt
@@ -30,4 +32,4 @@ Abre 'kart' "$video" "$local ir=practica mg=kartalg cpu=1 seg=60,90 fotos=$v/kar
 Stop-Process $web -ErrorAction SilentlyContinue
 Get-Content visto/resumen.txt
 $t = (Get-Content visto/baja.txt, visto/nuevo.txt -Raw) -join "`n"
-if ($t -notmatch 'numero=17 base=16 webrtc=true' -or $t -notmatch 'quedo: Listo' -or $t -notmatch 'numero=18 base=16') { throw 'La actualización no funcionó' }
+if ($t -notmatch 'numero=15 base=14 webrtc=true' -or $t -notmatch 'quedo: Listo' -or $t -notmatch 'numero=16 base=14') { throw 'La actualización no funcionó' }

@@ -1,0 +1,37 @@
+# Actualización chica: llegan a la rama «subida» solo los parches (parches/<nombre>.NN son las partes de <nombre>.pck) y actualizacion.txt con el nombre.
+# Instala el juego completo vigente con el instalador que la gente baja, que le pone el parche nuevo encima, lo abre en un Windows de verdad,
+# y si todo anda deja los parches como descarga. El Release NO queda como «latest»: ese tiene que ser siempre el que trae juego.ini.
+name: Publicar actualización
+on:
+  push:
+    branches: [subida]
+    paths: [actualizacion.txt]
+permissions:
+  contents: write
+jobs:
+  actualizar:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unir y revisar
+        shell: bash
+        run: |
+          mkdir web; for n in $(ls parches | sed 's/\.[0-9]*$//' | sort -u); do cat parches/$n.[0-9]* > web/$n.pck; done
+          tr -d '\r' < suma.txt > /tmp/suma.txt; (cd web && sha256sum -c /tmp/suma.txt)
+          sed 's#"url": "[^"]*/\(parche[0-9]*\.pck\)"#"url": "http://127.0.0.1:8123/\1"#' version.json > web/version.json; cat web/version.json
+      - name: Instalar, abrir y mirar
+        shell: pwsh
+        run: ./.github/probar/actualizacion.ps1
+      - name: Guardar lo que se vio en la rama «prueba»
+        if: always()
+        shell: bash
+        run: |
+          rm -rf /tmp/v && mkdir -p visto /tmp/v && cp -r visto /tmp/v/ && cd /tmp/v && git init -q -b prueba
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Prueba en Windows" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prueba
+      - name: Publicar
+        shell: bash
+        run: n=$(tr -d '\r\n' < actualizacion.txt) && gh release create "$n" web/*.pck --latest=false --target main --title "Chilean Party $n para Windows (actualización)" --notes "Esto lo bajan solos el juego y el instalador. Para instalar, usa la última versión completa."
+        env:
+          GH_TOKEN: ${{ github.token }}
