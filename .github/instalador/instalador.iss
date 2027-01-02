@@ -57,6 +57,8 @@ function GdipSetInterpolationMode(g: Longword; m: Integer): Integer; external 'G
 function GdipSetPixelOffsetMode(g: Longword; m: Integer): Integer; external 'GdipSetPixelOffsetMode@gdiplus.dll stdcall';
 function GdipSetTextRenderingHint(g: Longword; m: Integer): Integer; external 'GdipSetTextRenderingHint@gdiplus.dll stdcall';
 function GdipLoadImageFromFile(f: String; var i: Longword): Integer; external 'GdipLoadImageFromFile@gdiplus.dll stdcall';
+function GdipCreateBitmapFromScan0(w, h, st, f: Integer; d: Longword; var i: Longword): Integer; external 'GdipCreateBitmapFromScan0@gdiplus.dll stdcall';
+function GdipGetImageGraphicsContext(i: Longword; var g: Longword): Integer; external 'GdipGetImageGraphicsContext@gdiplus.dll stdcall';
 function GdipDisposeImage(i: Longword): Integer; external 'GdipDisposeImage@gdiplus.dll stdcall';
 function GdipGetImageWidth(i: Longword; var n: Longword): Integer; external 'GdipGetImageWidth@gdiplus.dll stdcall';
 function GdipGetImageHeight(i: Longword; var n: Longword): Integer; external 'GdipGetImageHeight@gdiplus.dll stdcall';
@@ -101,7 +103,7 @@ var
   Logo, Boton, BotonH, BotonNo, Barra, BarraF, Franja, MarcaSi, MarcaNo, Letras1, Letras2, FTit, FBot, FTxt, FMin, AlIzq, AlParr, AlCen, AlDer: Longword;
   Escala, Avance, Visto, Rapidez: Extended;
   Hecho, Total, MideN, Cuenta: Int64;
-  MideT, CambioT, ReintentoT: Longword;
+  MideT, CambioT, ReintentoT, TicT: Longword;
   TxtFalla, TxtFalla2, Origen, VersionUrl, JuegoNombre, JuegoUrl, Ini: String;
   JuegoBase, Partes: Integer;
   JuegoBytes, JuegoOcupa: Int64;
@@ -126,24 +128,29 @@ function Entero64(s: String): Int64;
 begin Result := StrToInt64Def(Trim(s), 0); end;
 
 { ---------- dibujo ---------- }
-function Imagen(n: String): Longword;
-begin ExtractTemporaryFile(n); GdipLoadImageFromFile(ExpandConstant('{tmp}\') + n, Result); end;
+function Imagen(n: String; w, h: Integer): Longword;
+var im, g, a, b: Longword; { queda ya achicada al tamaño en que se ve, para que dibujar sea rápido }
+begin
+  ExtractTemporaryFile(n); GdipLoadImageFromFile(ExpandConstant('{tmp}\') + n, im); GdipGetImageWidth(im, a); GdipGetImageHeight(im, b);
+  GdipCreateBitmapFromScan0(Px(w), Px(h), 0, $E200B, 0, Result); GdipGetImageGraphicsContext(Result, g); GdipSetInterpolationMode(g, 7); GdipSetPixelOffsetMode(g, 4);
+  GdipDrawImageRectRectI(g, im, 0, 0, Px(w), Px(h), 0, 0, a, b, 2, 0, 0, 0); GdipDeleteGraphics(g); GdipDisposeImage(im);
+end;
 
-procedure Pone(g, im: Longword; x, y, w, h: Integer; parte: Extended);
-var a, b: Longword; { parte: qué fracción del ancho se ve, de izquierda a derecha }
+procedure Pone(g, im: Longword; x, y: Integer);
+var a, b: Longword;
 begin
   GdipGetImageWidth(im, a); GdipGetImageHeight(im, b);
-  GdipDrawImageRectRectI(g, im, Px(x), Px(y), Round(Px(w) * parte), Px(h), 0, 0, Round(a * parte), b, 2, 0, 0, 0);
+  GdipDrawImageRectRectI(g, im, Px(x), Px(y), a, b, 0, 0, a, b, 2, 0, 0, 0);
 end;
 
 procedure PoneBarra(g: Longword);
-var a, b: Longword; n, punta, sp: Integer; { el brochazo termina siempre en pelos de brocha, no en un corte recto }
+var a, b: Longword; n, punta: Integer; { el brochazo termina siempre en pelos de brocha, no en un corte recto }
 begin
-  GdipGetImageWidth(Barra, a); GdipGetImageHeight(Barra, b); punta := Px(64); sp := Round(64 * a / 892.0); n := Round(Px(892) * Visto);
-  if n <= punta then GdipDrawImageRectRectI(g, Barra, Px(34), Px(511), n, Px(32), a - sp, 0, sp, b, 2, 0, 0, 0)
+  GdipGetImageWidth(Barra, a); GdipGetImageHeight(Barra, b); punta := Px(64); n := Round(Integer(a) * Visto);
+  if n <= punta then GdipDrawImageRectRectI(g, Barra, Px(34), Px(511), n, b, Integer(a) - n, 0, n, b, 2, 0, 0, 0)
   else begin
-    GdipDrawImageRectRectI(g, Barra, Px(34), Px(511), n - punta, Px(32), 0, 0, Round((n - punta) * a / Px(892)), b, 2, 0, 0, 0);
-    GdipDrawImageRectRectI(g, Barra, Px(34) + n - punta, Px(511), punta, Px(32), a - sp, 0, sp, b, 2, 0, 0, 0);
+    GdipDrawImageRectRectI(g, Barra, Px(34), Px(511), n - punta, b, 0, 0, n - punta, b, 2, 0, 0, 0);
+    GdipDrawImageRectRectI(g, Barra, Px(34) + n - punta, Px(511), punta, b, Integer(a) - punta, 0, punta, b, 2, 0, 0, 0);
   end;
 end;
 
@@ -203,24 +210,24 @@ begin
   dc := Lienzo.Bitmap.Canvas.Handle;
   BitBlt(dc, 0, 0, AnchoV, AltoV, FondoA, 0, 0, $CC0020);
   if Mezcla > 0 then AlphaBlend(dc, 0, 0, AnchoV, Px(540), FondoB, 0, 0, AnchoV, Px(540), Longword(Mezcla) shl 16);
-  GdipCreateFromHDC(dc, g); GdipSetInterpolationMode(g, 7); GdipSetPixelOffsetMode(g, 4); GdipSetTextRenderingHint(g, 4);
+  GdipCreateFromHDC(dc, g); GdipSetInterpolationMode(g, 5); GdipSetPixelOffsetMode(g, 4); GdipSetTextRenderingHint(g, 4);
   GdipCreateSolidFill(Color(255, $0A0D2C), b); GdipFillRectangleI(g, b, 0, Px(538), AnchoV, AltoV - Px(538)); GdipDeleteBrush(b);
-  Pone(g, Franja, 0, 430, 960, 180, 1);
-  Pone(g, Logo, 16, 8, 384, 90, 1);
+  Pone(g, Franja, 0, 430);
+  Pone(g, Logo, 16, 8);
   if (Estado = BAJANDO) or (Estado = INSTALANDO) then begin
     if Estado = INSTALANDO then Escribe(g, FTit, AlIzq, 'Instalando', 34, 466, 600, 44, BLANCO)
     else if Cancelado then Escribe(g, FTit, AlIzq, 'Cancelando', 34, 466, 600, 44, BLANCO)
     else if ReintentoT > 0 then Escribe(g, FTit, AlIzq, 'Se cortó internet, reintentando', 34, 466, 600, 44, BLANCO)
     else Escribe(g, FTit, AlIzq, 'Bajando ' + JuegoNombre, 34, 466, 600, 44, BLANCO);
     Escribe(g, FTit, AlDer, Format('%d %%', [Integer(Trunc(Visto * 100 + 0.001))]), 726, 466, 200, 44, AMARILLO);
-    Pone(g, BarraF, 34, 511, 892, 32, 1);
+    Pone(g, BarraF, 34, 511);
     if Visto > 0.004 then PoneBarra(g);
     if Estado = BAJANDO then begin
       Escribe(g, FTxt, AlIzq, Detalle, 34, 552, 640, 26, GRIS);
       Escribe(g, FTxt, AlDer, 'Cancelar', 826, 552, 100, 26, Enlace(4)); if BtnSalir.Focused then Subraya(g, 862, 575, 62);
     end else Escribe(g, FTxt, AlIzq, 'Falta poco: se están dejando los archivos en tu PC.', 34, 552, 640, 26, GRIS);
   end else begin
-    if Buscando then Pone(g, BotonNo, 26, 482, 290, 78, 1) else if Sobre = 1 then Pone(g, BotonH, 22, 480, 298, 82, 1) else Pone(g, Boton, 26, 482, 290, 78, 1);
+    if Buscando then Pone(g, BotonNo, 26, 482) else if Sobre = 1 then Pone(g, BotonH, 22, 480) else Pone(g, Boton, 26, 482);
     Escribe(g, FBot, AlCen, TextoBoton, 26, 499, 272, 50, BLANCO);
     if Estado = LISTO then begin
       Escribe(g, FTit, AlIzq, '¡Weno ya! Quedó instalado', 340, 480, 590, 44, AMARILLO);
@@ -233,7 +240,7 @@ begin
     end else begin
       Escribe(g, FTxt, AlIzq, 'Queda en  ' + WizardDirValue, 340, 480, 440, 26, BLANCO);
       Escribe(g, FTxt, AlDer, 'Cambiar carpeta', 786, 480, 140, 26, Enlace(2)); if BtnCarpeta.Focused then Subraya(g, 797, 503, 127);
-      if Acceso then Pone(g, MarcaSi, 342, 511, 22, 22, 1) else Pone(g, MarcaNo, 342, 511, 22, 22, 1);
+      if Acceso then Pone(g, MarcaSi, 342, 511) else Pone(g, MarcaNo, 342, 511);
       Escribe(g, FTxt, AlIzq, 'Acceso directo en el escritorio', 370, 511, 400, 26, BLANCO); if BtnAcceso.Focused then Subraya(g, 373, 534, 222);
       if Conoce then Escribe(g, FMin, AlIzq, 'Última versión: ' + JuegoNombre + '  ·  baja ' + Peso(JuegoBytes) + '  ·  ocupa ' + Peso(JuegoOcupa), 340, 544, 586, 24, GRIS)
       else if Buscando then Escribe(g, FMin, AlIzq, 'Buscando la última versión…', 340, 544, 586, 24, GRIS);
@@ -431,7 +438,7 @@ procedure Tic(w, m, id, t: Longword);
 var n: Integer; cambio: Boolean;
 begin
   if Ocupado or not Interfaz then Exit;
-  Ocupado := True;
+  Ocupado := True; TicT := GetTickCount;
   try
     n := QueHay; cambio := n <> Sobre; Sobre := n;
     if n > 0 then Lienzo.Cursor := crHand else Lienzo.Cursor := crDefault;
@@ -460,7 +467,7 @@ var dc: Longword;
 begin dc := GetDC(0); Result := CreateCompatibleDC(dc); SelectObject(Result, CreateCompatibleBitmap(dc, AnchoV, AltoV)); ReleaseDC(0, dc); end;
 
 procedure InitializeWizard;
-var e: TEntrada; t, fa, fb: Longword;
+var e: TEntrada; t, fa, fb, i: Longword; k: Integer;
 begin
   Acceso := True; Origen := '{#ORIGEN}'; VersionUrl := '{#VERSION}'; Escala := ScaleX(1000) / 1000.0;
 #ifdef PRUEBA
@@ -470,8 +477,8 @@ begin
   if WizardSilent then Exit;
   AnchoV := Px(960); AltoV := Px(600);
   e.ver := 1; if GdiplusStartup(t, e, 0) <> 0 then Exit;
-  Logo := Imagen('logo.png'); Boton := Imagen('boton.png'); BotonH := Imagen('boton_h.png'); BotonNo := Imagen('boton_no.png'); Barra := Imagen('barra.png'); BarraF := Imagen('barra_f.png');
-  Franja := Imagen('franja.png'); MarcaSi := Imagen('marca_si.png'); MarcaNo := Imagen('marca_no.png');
+  Logo := Imagen('logo.png', 384, 90); Boton := Imagen('boton.png', 290, 78); BotonH := Imagen('boton_h.png', 298, 82); BotonNo := Imagen('boton_no.png', 290, 78); Barra := Imagen('barra.png', 892, 32); BarraF := Imagen('barra_f.png', 892, 32);
+  Franja := Imagen('franja.png', 960, 180); MarcaSi := Imagen('marca_si.png', 22, 22); MarcaNo := Imagen('marca_no.png', 22, 22);
   ExtractTemporaryFile('bangers.ttf'); ExtractTemporaryFile('nunito.ttf');
   GdipNewPrivateFontCollection(Letras1); GdipPrivateAddFontFile(Letras1, ExpandConstant('{tmp}\bangers.ttf')); GdipCreateFontFamilyFromName('Bangers', Letras1, fa);
   GdipNewPrivateFontCollection(Letras2); GdipPrivateAddFontFile(Letras2, ExpandConstant('{tmp}\nunito.ttf')); GdipCreateFontFamilyFromName('Nunito CP', Letras2, fb);
@@ -485,7 +492,7 @@ begin
   Lienzo := TBitmapImage.Create(WizardForm); Lienzo.Parent := WizardForm; Lienzo.SetBounds(0, 0, AnchoV, AltoV); Lienzo.Bitmap.Width := AnchoV; Lienzo.Bitmap.Height := AltoV; Lienzo.OnClick := @Toca; Lienzo.OnDblClick := @Toca;
   BtnCarpeta := BotonOculto('Cambiar carpeta', @EligeCarpeta); BtnAcceso := BotonOculto('Acceso directo en el escritorio', @CambiaAcceso); BtnSalir := BotonOculto('Cancelar o cerrar', @Sale);
   Interfaz := True; Buscando := False; CambioT := GetTickCount;
-  Dibuja;
+  Dibuja; i := GetTickCount; for k := 1 to 20 do Dibuja; Log(Format('Dibujar 20 veces: %d ms', [Integer(GetTickCount - i)]));
   Reloj := SetTimer(0, 0, 33, CreateCallback(@Tic));
 end;
 
@@ -518,7 +525,7 @@ begin
 end;
 
 procedure CurInstallProgressChanged(CurProgress, MaxProgress: Integer);
-begin if MaxProgress > 0 then Avance := CurProgress / (MaxProgress * 1.0); if Interfaz then Tic(0, 0, 0, 0); end;
+begin if MaxProgress > 0 then Avance := CurProgress / (MaxProgress * 1.0); if Interfaz and (GetTickCount - TicT > 40) then Tic(0, 0, 0, 0); end;
 
 procedure CurPageChanged(CurPageID: Integer);
 begin

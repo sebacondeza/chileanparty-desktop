@@ -18,7 +18,7 @@ Mouse $h 150 520 $false; Foto $h '4-inicio-encima'; Mouse $h 400 522 $true; Star
 Mouse $h 860 490 $true; Start-Sleep 3; $b2 = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $bm = New-Object Drawing.Bitmap $b2.Width, $b2.Height; [Drawing.Graphics]::FromImage($bm).CopyFromScreen(0, 0, 0, 0, $bm.Size); $bm.Save("$raiz\visto\4-carpeta.png"); [Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
 Mouse $h 150 520 $true
 for ($i = 0; $i -lt 22; $i++) { Start-Sleep -Milliseconds 700; Foto $h ('5-baja-{0:d2}' -f $i) }
-Start-Sleep 4; Foto $h '6-listo'; Mouse $h 905 535 $true; Final $p 'con ventana' 20
+for ($i = 0; $i -lt 60 -and ((Test-Path "$app\descarga") -or -not (Test-Path "$app\unins000.exe")); $i++) { Start-Sleep 1 }; Start-Sleep 4; Foto $h '6-listo'; Mouse $h 905 535 $true; Final $p 'con ventana' 20
 Dice (Get-ChildItem $app | Out-String)
 Dice "acceso : $(Test-Path "$([Environment]::GetFolderPath('Desktop'))\Chilean Party.lnk")"
 $d = "$env:APPDATA\Godot\app_userdata\Chilean Party"; Dice "parche : $(Get-Content $d/parche.pck) $(Get-Content $d/parche.json)"
