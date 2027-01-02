@@ -1,0 +1,61 @@
+# De una sola vez: pone el instalador chico en la prueba 16, que ya estaba publicada. Se borra después.
+name: Enviar instalador
+on:
+  push:
+    branches: ['claude/project-thread-x0z6k0']
+    paths: ['.github/workflows/enviar.yml']
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  enviar:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sacar el juego del instalador publicado y partirlo
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((gh api "repos/$env:GH_REPO/releases/latest" --jq .tag_name) -ne 'prueba16') { throw 'La última ya no es la 16' }
+          curl.exe -fsSL -o antiguo.exe "https://github.com/$env:GH_REPO/releases/download/prueba16/ChileanParty-Instalar.exe"
+          if ((Get-FileHash antiguo.exe).Hash -ne 'c8d8209796e3bae9923498ad11c5da74eb991ae37d25070504af66aef05e9f2c') { throw 'No es el instalador esperado' }
+          $raiz = (Get-Location).Path
+          $i = Start-Process ./antiguo.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /DIR=$raiz\viejo" -Wait -PassThru; if ($i.ExitCode) { throw 'No se instaló' }
+          New-Item -ItemType Directory juego1 | Out-Null; Get-ChildItem viejo -File | Where-Object Name -notlike 'unins*' | Move-Item -Destination juego1
+          Remove-Item antiguo.exe; Remove-Item -Recurse -Force viejo, 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{7C1B0F0E-5B7C-4C53-9E0E-CA11EA9A27D5}_is1'
+          Remove-Item "$([Environment]::GetFolderPath('Desktop'))\Chilean Party.lnk" -ErrorAction SilentlyContinue
+          ./.github/instalador/empaca.ps1 juego1 16 'prueba 16' "https://github.com/$env:GH_REPO/releases/download/prueba16/"
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q .github\instalador\instalador.iss; if ($LASTEXITCODE) { throw 'No se armó el instalador' }
+          Get-Item ChileanParty-Instalar.exe
+      - name: Subir las partes
+        shell: bash
+        run: gh release upload prueba16 paquete/juego.7z.* --clobber && gh release upload prueba16 paquete/juego.ini --clobber && rm -rf paquete
+      - name: Instalar desde GitHub con el de verdad
+        shell: pwsh
+        run: |
+          . ./.github/instalador/prueba.ps1
+          $p = Start-Process ./ChileanParty-Instalar.exe -ArgumentList "/LOG=$raiz\visto\github.log" -PassThru; $h = Ventana; Start-Sleep 8; [void][V]::SetForegroundWindow($h); Foto $h '1-inicio'; $t = Get-Date
+          Mouse $h 150 520 $true; Start-Sleep 10; Foto $h '2-bajando'
+          for ($i = 0; $i -lt 200 -and -not ((Test-Path "$app\unins000.dat") -and -not (Test-Path "$app\descarga")); $i++) { Start-Sleep 3 }
+          Start-Sleep 5; Foto $h '3-listo'; Dice "desde GitHub : $([int]((Get-Date) - $t).TotalSeconds) s"
+          foreach ($f in Get-ChildItem juego1) { if ((Get-FileHash $f).Hash -ne (Get-FileHash "$app\$($f.Name)").Hash) { throw "$($f.Name) no es igual" } }; Dice 'idéntico'
+          Mouse $h 150 520 $true; Start-Sleep 20; $ok = [bool](Get-Process ChileanParty -ErrorAction SilentlyContinue); Dice "se abrió el juego: $ok"; if (-not $ok) { throw 'No se abrió' }
+          Get-Process ChileanParty | Stop-Process -Force
+      - name: Cambiar el instalador del enlace
+        shell: bash
+        run: |
+          [ "$(gh api repos/$GH_REPO/releases/latest --jq .tag_name)" = prueba16 ]
+          id=$(gh api repos/$GH_REPO/releases/tags/prueba16 --jq '.assets[]|select(.name=="ChileanParty-Instalar.exe").id')
+          gh api -X PATCH repos/$GH_REPO/releases/assets/$id -f name=ChileanParty-Instalar-completo.exe --jq .name
+          gh release upload prueba16 ChileanParty-Instalar.exe || gh release upload prueba16 ChileanParty-Instalar.exe --clobber || { gh api -X PATCH repos/$GH_REPO/releases/assets/$id -f name=ChileanParty-Instalar.exe; exit 1; }
+          curl -fsSL -o b.exe https://github.com/$GH_REPO/releases/latest/download/ChileanParty-Instalar.exe; cmp b.exe ChileanParty-Instalar.exe && ls -l b.exe && echo "cambiado: $(sha256sum b.exe)" >> visto/resumen.txt
+      - name: Guardar lo que se vio
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p visto /tmp/v && cp -r visto /tmp/v/ && cd /tmp/v && git init -q -b v
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Envío del instalador" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" v:claude/project-thread-x0z6k0-visto-enviar
