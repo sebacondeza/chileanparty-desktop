@@ -249,7 +249,7 @@ begin
   Buscando := False; Result := Conoce; Dibuja;
 end;
 
-procedure Falla(a, b: String);
+procedure Avisa(a, b: String);
 begin Log(a + '. ' + b); Estado := FALLA; TxtFalla := a; TxtFalla2 := b; Dibuja; end;
 
 function AlBajar(const Url, FileName: String; const Progress, ProgressMax: Int64): Boolean;
@@ -285,14 +285,14 @@ function Baja: Boolean;
 var i, k, intento: Integer; dir, linea, nombre, sha: String; tam, libre, ya: Int64; ok: Boolean; t: Longword;
 begin
   Result := False; dir := AddBackslash(WizardDirValue) + 'descarga\';
-  if not Averigua then begin Falla('No hay conexión', 'No se pudo buscar la última versión del juego. Revisa tu internet y vuelve a intentarlo.'); Exit; end;
-  if EnUso(AddBackslash(WizardDirValue) + 'ChileanParty.exe') then begin Falla('El juego está abierto', 'Ciérralo y vuelve a intentarlo.'); Exit; end;
+  if not Averigua then begin Avisa('No hay conexión', 'No se pudo buscar la última versión del juego. Revisa tu internet y vuelve a intentarlo.'); Exit; end;
+  if EnUso(AddBackslash(WizardDirValue) + 'ChileanParty.exe') then begin Avisa('El juego está abierto', 'Ciérralo y vuelve a intentarlo.'); Exit; end;
   ya := 0; for i := 1 to Partes do if FileSize64(dir + Format('juego.7z.%.3d', [i]), tam) then ya := ya + tam;
   if FileSize64(AddBackslash(WizardDirValue) + 'ChileanParty.pck', tam) then ya := ya + tam;
   libre := LibreEn(WizardDirValue);
   if (libre >= 0) and (libre + ya < JuegoBytes + JuegoOcupa + 200000000) then begin
-    Falla('Falta espacio en el disco', 'Se necesitan ' + Peso(JuegoBytes + JuegoOcupa + 200000000 - ya) + ' libres y quedan ' + Peso(libre) + '. Libera espacio o elige otra carpeta.'); Exit; end;
-  if not ForceDirectories(dir) then begin Falla('No se puede usar esa carpeta', 'Windows no deja guardar ahí. Elige otra carpeta.'); Exit; end;
+    Avisa('Falta espacio en el disco', 'Se necesitan ' + Peso(JuegoBytes + JuegoOcupa + 200000000 - ya) + ' libres y quedan ' + Peso(libre) + '. Libera espacio o elige otra carpeta.'); Exit; end;
+  if not ForceDirectories(dir) then begin Avisa('No se puede usar esa carpeta', 'Windows no deja guardar ahí. Elige otra carpeta.'); Exit; end;
   Estado := BAJANDO; Cancelado := False; Hecho := 0; MideN := 0; Cuenta := 0; Avance := 0; Visto := 0; Rapidez := 0; Total := JuegoBytes; MideT := GetTickCount; CambioT := MideT;
   Dibuja;
   for i := 1 to Partes do begin
@@ -307,13 +307,13 @@ begin
         if Interfaz then DownloadTemporaryFile(JuegoUrl + nombre, 'parte.bin', sha, @AlBajar) else DownloadTemporaryFile(JuegoUrl + nombre, 'parte.bin', sha, nil);
         DeleteFile(dir + nombre);
         ok := RenameFile(ExpandConstant('{tmp}\parte.bin'), dir + nombre);
-        if not ok then begin Falla('No se pudo guardar', 'Windows no dejó guardar en esa carpeta. Elige otra.'); Exit; end;
+        if not ok then begin Avisa('No se pudo guardar', 'Windows no dejó guardar en esa carpeta. Elige otra.'); Exit; end;
         MideN := MideN + tam; Hecho := MideN;
       except
         Log(Format('Parte %d, intento %d: ', [i, intento + 1]) + GetExceptionMessage);
         intento := intento + 1;
         if Cancelado then begin Estado := INICIO; Dibuja; Exit; end;
-        if intento >= 5 then begin Falla('Se cortó la bajada', 'Lo que ya bajó queda guardado: al reintentar sigue desde ahí.'); Exit; end;
+        if intento >= 5 then begin Avisa('Se cortó la bajada', 'Lo que ya bajó queda guardado: al reintentar sigue desde ahí.'); Exit; end;
         ReintentoT := 1; Rapidez := 0; Hecho := MideN; Cuenta := Hecho;
         t := GetTickCount; while GetTickCount - t < Longword(intento * 1500) do begin Dibuja; Sleep(50); end;
         MideT := GetTickCount;
@@ -423,7 +423,7 @@ begin
   finally
     Ocupado := False;
   end;
-  if (Estado = INICIO) and not Conoce and not Buscando and (ReintentoT = 0) then begin ReintentoT := 1; Averigua; ReintentoT := 0; if not Conoce then Falla('No hay conexión', 'No se pudo buscar la última versión del juego. Revisa tu internet y vuelve a intentarlo.'); end;
+  if (Estado = INICIO) and not Conoce and not Buscando and (ReintentoT = 0) then begin ReintentoT := 1; Averigua; ReintentoT := 0; if not Conoce then Avisa('No hay conexión', 'No se pudo buscar la última versión del juego. Revisa tu internet y vuelve a intentarlo.'); end;
 end;
 
 function BotonOculto(s: String; f: TNotifyEvent): TNewButton;
