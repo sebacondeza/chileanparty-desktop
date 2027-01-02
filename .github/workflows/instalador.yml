@@ -1,0 +1,33 @@
+# Prueba el instalador chico (rama de trabajo): lo arma y lo maneja en un Windows de verdad. No publica nada.
+name: Probar instalador
+on:
+  push:
+    branches: ['claude/project-thread-x0z6k0']
+    paths: ['.github/instalador/**', '.github/workflows/instalador.yml']
+permissions:
+  contents: write
+jobs:
+  prueba:
+    runs-on: windows-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar
+        shell: pwsh
+        run: |
+          choco upgrade innosetup -y --no-progress | Select-Object -Last 6
+          $iscc = Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe", "$env:ProgramFiles\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue | Sort-Object { $_.VersionInfo.ProductVersion } | Select-Object -Last 1
+          "$iscc $($iscc.VersionInfo.ProductVersion)"
+          & $iscc /Q /DPRUEBA .github\instalador\instalador.iss
+          if ($LASTEXITCODE) { throw 'No se armó el instalador' }
+          Get-Item ChileanParty-Instalar.exe
+      - name: Probar
+        shell: pwsh
+        run: if (Test-Path .github/instalador/real) { ./.github/instalador/real.ps1 } else { ./.github/instalador/chica.ps1 }
+      - name: Guardar lo que se vio
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p visto /tmp/v && cp -r visto /tmp/v/ && cd /tmp/v && git init -q -b v
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Prueba del instalador" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" v:claude/project-thread-x0z6k0-visto
