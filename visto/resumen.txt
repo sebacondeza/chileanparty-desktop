@@ -1,0 +1,18 @@
+bajar e instalar el antiguo : 95 s
+empacar : 288 s
+pesa 1455456697
+bajar e instalar el nuevo : 110 s
+lo instalado es idéntico
+se abrió el juego: True
+
+    Directory: C:\Users\runneradmin\AppData\Local\Programs\Chilean Party
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---            1/1/2027 10:02 PM      104464384 ChileanParty.exe
+-a---            1/1/2027 10:02 PM     4285901365 ChileanParty.pck
+-a---            1/1/2027 10:02 PM        4037632 libwebrtc_native.windows.template_release.x86_64.dll
+-a---            1/2/2027 12:47 AM          53121 unins000.dat
+-a---            1/2/2027 12:45 AM        5019494 unins000.exe
+
+
