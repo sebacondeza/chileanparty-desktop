@@ -1,13 +1,16 @@
 # Instala lo vigente en GitHub en silencio, con el version.json nuevo servido aquí; después abre el juego y saca fotos de la pantalla.
 $ErrorActionPreference = 'Stop'
-New-Item -ItemType Directory -Force visto | Out-Null; $v = (Resolve-Path visto).Path
+. ./.github/instalador/prueba.ps1; $v = (Resolve-Path visto).Path
 $datos = "$env:APPDATA\Godot\app_userdata\Chilean Party"; $num = (Get-Content version.json -Raw | ConvertFrom-Json).numero
-$web = Start-Process python -ArgumentList '-m http.server 8123 --bind 127.0.0.1 -d web' -PassThru -WindowStyle Hidden
+$sirve = Start-Process python -ArgumentList '-m http.server 8123 --bind 127.0.0.1 -d web' -PassThru -WindowStyle Hidden
 # el instalador de la gente siempre mira el version.json publicado: se arma igual, pero de prueba, para que mire el nuevo
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"; if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Select-Object -Last 3 }
-& $iscc /Q /DPRUEBA /Finstala .github\instalador\instalador.iss; if ($LASTEXITCODE) { throw 'No se armó el instalador' }
-$ins = Get-ChildItem -Recurse -Filter instala.exe | Select-Object -First 1
-$i = Start-Process $ins.FullName -ArgumentList "/origen=https://github.com/$env:GITHUB_REPOSITORY/releases/latest/download/juego.ini /VERYSILENT /SUPPRESSMSGBOXES /LOG=$v\instalador.log /version=http://127.0.0.1:8123/version.json" -Wait -PassThru
+& $iscc /Q /DPRUEBA /FChileanParty-Instalar .github\instalador\instalador.iss; if ($LASTEXITCODE) { throw 'No se armó el instalador' }
+$ins = Get-ChildItem -Recurse -Filter ChileanParty-Instalar.exe | Select-Object -First 1
+if ($ins.DirectoryName -ne (Get-Location).Path) { Copy-Item $ins.FullName . }
+# con ventana, para ver el nombre de la versión; se cierra y sigue en silencio
+$p = Abre 'ventana.log'; $h = Ventana; Start-Sleep 8; Foto $h 'instalador-1'; Mouse $h 150 520 $true; Start-Sleep 6; Foto $h 'instalador-2'; Get-Process ChileanParty-Instalar* | Stop-Process -Force; Start-Sleep 2
+$i = Start-Process $ins.FullName -ArgumentList "/origen=http://127.0.0.1:8123/juego.ini /VERYSILENT /SUPPRESSMSGBOXES /LOG=$v\instalador.log /version=http://127.0.0.1:8123/version.json" -Wait -PassThru
 $exe = "$env:LOCALAPPDATA\Programs\Chilean Party\ChileanParty.exe"; if (-not (Test-Path $exe)) { $exe = "$env:ProgramFiles\Chilean Party\ChileanParty.exe" }
 "instalador : $($i.ExitCode), en $exe" | Tee-Object visto/resumen.txt
 Get-ChildItem $datos | Out-String | Tee-Object -Append visto/resumen.txt; Get-Content "$datos\parche.json" | Tee-Object -Append visto/resumen.txt
@@ -21,8 +24,8 @@ function Abre($nombre, $juego, $seg) {
   $p.Kill(); $p.WaitForExit(); "$nombre : anduvo" | Tee-Object -Append visto/resumen.txt
 }
 Abre 'inicio' '' @(45, 10)
-Abre 'kingegg' 'ir=practica mg=kingegg cpu=1' @(60, 40)
-Stop-Process $web -ErrorAction SilentlyContinue
+Abre 'ruleta' 'ir=practica mg=ruleta cpu=1' @(60, 40)
+Stop-Process $sirve -ErrorAction SilentlyContinue
 if (-not (Test-Path "$datos\parche.pck")) { throw 'El juego botó el parche' }
 $mal = Select-String -Path visto/*.log -Pattern 'SCRIPT ERROR|Parse Error'; $mal | Out-String | Tee-Object -Append visto/resumen.txt
 if ($mal) { throw 'Hay errores del juego' }

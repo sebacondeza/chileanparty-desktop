@@ -20,8 +20,8 @@ jobs:
         shell: pwsh
         run: |
           # el instalador es chico: el juego va aparte, en partes, y juego.ini dice cuáles son. Primero apunta a localhost, para probarlo antes de publicar
-          $n = Get-Content nombre.txt; $base = (Get-Content base/indice.txt -TotalCount 1).Split(' ')[1]
-          ./.github/instalador/empaca.ps1 juego/ChileanParty $base ($n -replace 'prueba', 'prueba ') http://127.0.0.1:8123/
+          $n = (Get-Content version.json -Raw -Encoding utf8 | ConvertFrom-Json).nombre; $base = (Get-Content base/indice.txt -TotalCount 1).Split(' ')[1]
+          ./.github/instalador/empaca.ps1 juego/ChileanParty $base $n http://127.0.0.1:8123/
           Remove-Item -Recurse juego
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
@@ -42,7 +42,7 @@ jobs:
         shell: bash
         # el Release queda visible recién cuando subieron todos los archivos: el instalador nunca ve una versión a medias
         run: |
-          n=$(cat nombre.txt); sed -i "s#^url=.*#url=https://github.com/${{ github.repository }}/releases/download/$n/\r#" paquete/juego.ini; cat paquete/juego.ini
-          gh release create "$n" ChileanParty-Instalar.exe parche.pck paquete/juego.ini paquete/juego.7z.* --target main --title "Chilean Party $n para Windows" --notes "Instalador para Windows 10 u 11 de 64 bits. El archivo para instalar es ChileanParty-Instalar.exe: pesa poco y baja solo la última versión. Los demás archivos los bajan el instalador y el juego."
+          n=$(cat nombre.txt); python -c "import re; p='paquete/juego.ini'; t=open(p, encoding='utf-16', newline='').read(); t=re.sub('(?m)^url=[^\r\n]*', 'url=https://github.com/${{ github.repository }}/releases/download/$n/', t); open(p, 'w', encoding='utf-16', newline='').write(t)"
+          gh release create "$n" ChileanParty-Instalar.exe parche.pck paquete/juego.ini paquete/juego.7z.* --target main --title "$(python -c "import json,sys; sys.stdout.buffer.write(json.load(open('version.json', encoding='utf-8'))['nombre'].encode())") para Windows" --notes "Instalador para Windows 10 u 11 de 64 bits. El archivo para instalar es ChileanParty-Instalar.exe: pesa poco y baja solo la última versión. Los demás archivos los bajan el instalador y el juego."
         env:
           GH_TOKEN: ${{ github.token }}
