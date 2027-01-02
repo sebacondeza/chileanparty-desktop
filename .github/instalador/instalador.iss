@@ -375,12 +375,17 @@ begin
     while (Pos('"base"', s) > 0) and (Dato(s, 'base', 1) <> IntToStr(JuegoBase)) do Delete(s, 1, Pos('"base"', s) + 5);
     if Pos('"base"', s) = 0 then Exit;
     Delete(s, 1, Pos('"base"', s) - 1); url := Dato(s, 'url', 1); Log('Actualización ' + IntToStr(num) + ': ' + url);
-    DownloadTemporaryFile(url, 'parche.pck', Dato(s, 'sha256', 1), nil);
+    if Interfaz then begin
+      JuegoNombre := 'la actualización'; Total := Entero64(Dato(s, 'bytes', 1)); if Total < 1 then Total := 1;
+      Hecho := 0; MideN := 0; Cuenta := 0; Rapidez := 0; Avance := 0; Visto := 0; Cancelado := False; MideT := GetTickCount; Estado := BAJANDO; Dibuja;
+      DownloadTemporaryFile(url, 'parche.pck', Dato(s, 'sha256', 1), @AlBajar);
+    end else DownloadTemporaryFile(url, 'parche.pck', Dato(s, 'sha256', 1), nil);
     ForceDirectories(dir); DeleteFile(dir + 'parche.pck');
     if RenameFile(ExpandConstant('{tmp}\parche.pck'), dir + 'parche.pck') then SaveStringToFile(dir + 'parche.json', Format('{"base": %d, "numero": %d}', [JuegoBase, num]), False);
   except
     Log('Sin actualización (la ofrece el juego al abrirse): ' + GetExceptionMessage);
   end;
+  Estado := INSTALANDO; Salir := False;
 end;
 
 { ---------- botones ---------- }
@@ -518,9 +523,10 @@ procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssInstall then begin Estado := INSTALANDO; Avance := 0; Visto := 0; Dibuja; end
   else if CurStep = ssPostInstall then begin
-    Parche; DelTree(ExpandConstant('{app}\descarga'), True, True, True);
+    DelTree(ExpandConstant('{app}\descarga'), True, True, True);
     RegWriteStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{7C1B0F0E-5B7C-4C53-9E0E-CA11EA9A27D5}_is1', 'DisplayVersion', JuegoNombre);
     RegWriteDWordValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{7C1B0F0E-5B7C-4C53-9E0E-CA11EA9A27D5}_is1', 'EstimatedSize', JuegoOcupa div 1024);
+    Parche;
   end;
 end;
 

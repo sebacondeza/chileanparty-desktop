@@ -5,8 +5,8 @@ Copy-Item "$env:windir\System32\where.exe" falso/ChileanParty.exe
 $b = New-Object byte[] 130000000; (New-Object Random 1).NextBytes($b); [IO.File]::WriteAllBytes("$raiz\falso\ChileanParty.pck", $b)
 Push-Location falso; 7z a -mx=1 -v20m ../paquete/juego.7z * | Out-Null; Pop-Location
 python .github/instalador/empaca.py paquete 16 'prueba 16' 130050000 $web
-'parche de mentira' | Set-Content -NoNewline paquete/p.pck
-"{`"numero`": 17, `"novedades`": `"x`", `"parche`": {`"base`": 14, `"url`": `"no`"}, `"parches`": [{`"base`": 15, `"url`": `"no`", `"sha256`": `"no`"}, {`"base`": 16, `"url`": `"${web}p.pck`", `"sha256`": `"$((Get-FileHash paquete/p.pck).Hash)`", `"bytes`": 17}]}" | Set-Content paquete/version.json
+[IO.File]::WriteAllBytes("$raiz\paquete\p.pck", $b[0..39999999])
+"{`"numero`": 17, `"novedades`": `"x`", `"parche`": {`"base`": 14, `"url`": `"no`"}, `"parches`": [{`"base`": 15, `"url`": `"no`", `"sha256`": `"no`"}, {`"base`": 16, `"url`": `"${web}p.pck`", `"sha256`": `"$((Get-FileHash paquete/p.pck).Hash)`", `"bytes`": 40000000}]}" | Set-Content paquete/version.json
 Get-Content paquete/juego.ini
 # 1. sin conexión
 $p = Abre '1.log'; $h = Ventana; Start-Sleep 8; [void][V]::SetForegroundWindow($h); Foto $h '1-sin-conexion'
@@ -17,11 +17,11 @@ $s = Servidor 14 '0 15000000'; Start-Sleep 2; Mouse $h 150 520 $true; Start-Slee
 Mouse $h 150 520 $false; Foto $h '4-inicio-encima'; Mouse $h 400 522 $true; Start-Sleep 1; Foto $h '4-sin-acceso'; Mouse $h 400 522 $true
 Mouse $h 860 490 $true; Start-Sleep 3; $b2 = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $bm = New-Object Drawing.Bitmap $b2.Width, $b2.Height; [Drawing.Graphics]::FromImage($bm).CopyFromScreen(0, 0, 0, 0, $bm.Size); $bm.Save("$raiz\visto\4-carpeta.png"); [Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
 Mouse $h 150 520 $true
-for ($i = 0; $i -lt 22; $i++) { Start-Sleep -Milliseconds 700; Foto $h ('5-baja-{0:d2}' -f $i) }
-for ($i = 0; $i -lt 60 -and ((Test-Path "$app\descarga") -or -not (Test-Path "$app\unins000.exe")); $i++) { Start-Sleep 1 }; Start-Sleep 4; Foto $h '6-listo'; Mouse $h 905 535 $true; Final $p 'con ventana' 20
+for ($i = 0; $i -lt 26; $i++) { Start-Sleep -Milliseconds 700; Foto $h ('5-baja-{0:d2}' -f $i) }
+for ($i = 0; $i -lt 60 -and ((Test-Path "$app\descarga") -or -not (Test-Path "$app\unins000.exe")); $i++) { Start-Sleep 1 }; for ($i = 0; $i -lt 30 -and -not (Test-Path "$env:APPDATA\Godot\app_userdata\Chilean Party\parche.json"); $i++) { Start-Sleep 1 }; Start-Sleep 4; Foto $h '6-listo'; Mouse $h 905 535 $true; Final $p 'con ventana' 20
 Dice (Get-ChildItem $app | Out-String)
 Dice "acceso : $(Test-Path "$([Environment]::GetFolderPath('Desktop'))\Chilean Party.lnk")"
-$d = "$env:APPDATA\Godot\app_userdata\Chilean Party"; Dice "parche : $(Get-Content $d/parche.pck) $(Get-Content $d/parche.json)"
+$d = "$env:APPDATA\Godot\app_userdata\Chilean Party"; Dice "parche : $((Get-Item $d/parche.pck).Length) $(Get-Content $d/parche.json)"
 if ((Get-FileHash "$app\ChileanParty.pck").Hash -ne (Get-FileHash falso/ChileanParty.pck).Hash) { throw 'Lo instalado no es igual' }
 # 3. desinstalar y en silencio
 $u = Start-Process "$app\unins000.exe" -ArgumentList '/VERYSILENT' -PassThru -Wait; Start-Sleep 3; Dice "desinstalado : $($u.ExitCode), queda: $(Get-ChildItem $app -Recurse -ErrorAction SilentlyContinue | ForEach-Object Name)"
