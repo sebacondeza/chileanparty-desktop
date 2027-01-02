@@ -1,29 +1,29 @@
 {
-  "numero": 17,
-  "nombre": "prueba 17",
-  "novedades": "La pelea contra King Egg estrena una subida nueva, más oscura, con práctica contra muñecos y CPU que pelean mejor. En línea con internet lento, tu personaje responde al tiro y los demás ya no van a saltos. Si se corta la conexión, la partida sigue pareja para todos. El anfitrión ahora maneja bien su kart. Los entrenadores de PokeBox caminan hasta su puesto. La invitación para tus amigos lleva a la página nueva. En línea todos necesitan la prueba 17. De la 16: presentación nueva en La Pulenta y Carta pa' la Reina y ojos de los personajes corregidos. De la 15: Carrera a la chilena, A combo y patá, dos micros nuevas, mascotas, gráficos que se eligen solos y luz y agua nuevas en los tableros.",
+  "numero": 18,
+  "nombre": "prueba 18",
+  "novedades": "Al entrar a una sala en línea, el juego prueba las rutas disponibles y elige la mejor, y si anda mal jugando vuelve a buscar. El ping ya no sube de mentira mientras un equipo carga. Hay un tutorial nuevo en «Cómo jugar», en el menú de inicio. La primera vez que abres el juego te pregunta si buscas los mejores gráficos para tu equipo. En línea todos necesitan la prueba 18. De la 17: subida nueva a King Egg con práctica contra muñecos y CPU que pelean mejor, y partidas en línea que no se desordenan si se corta la conexión. De la 16: presentación nueva en La Pulenta y Carta pa' la Reina.",
   "parche": {
     "base": 14,
-    "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba17/parche14.pck",
-    "sha256": "06d0701ba1f639f93c1887dc22cc43107e4bf648c8ebe1c469bf0fbb7cec25c0",
-    "bytes": 375168380
+    "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba18/parche14.pck",
+    "sha256": "320d253608798869b230eb0be4223e97cac042c61f6d84064e1e3da2178cafb7",
+    "bytes": 375355896
   },
   "windows": {
     "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/latest/download/ChileanParty-Instalar.exe",
-    "bytes": 1474351572
+    "bytes": 1474560912
   },
   "parches": [
     {
       "base": 14,
-      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba17/parche14.pck",
-      "sha256": "06d0701ba1f639f93c1887dc22cc43107e4bf648c8ebe1c469bf0fbb7cec25c0",
-      "bytes": 375168380
+      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba18/parche14.pck",
+      "sha256": "320d253608798869b230eb0be4223e97cac042c61f6d84064e1e3da2178cafb7",
+      "bytes": 375355896
     },
     {
       "base": 16,
-      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba17/parche16.pck",
-      "sha256": "55f0fb89cecf3342596cc31f53efdf057b01ff511c8b7b2ea1d877c67282c770",
-      "bytes": 18896352
+      "url": "https://github.com/sebacondeza/chileanparty-desktop/releases/download/prueba18/parche16.pck",
+      "sha256": "c8cc9443f45b962c66e3f1d9feb2a2418ff1605be430a811e0f0e789a02e5ea7",
+      "bytes": 19105692
     }
   ]
 }
