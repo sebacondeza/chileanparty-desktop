@@ -9,6 +9,10 @@ permissions:
 jobs:
   prueba:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cual: [chica, completa]
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
@@ -23,11 +27,11 @@ jobs:
           Get-Item ChileanParty-Instalar.exe
       - name: Probar
         shell: pwsh
-        run: if (Test-Path .github/instalador/real) { ./.github/instalador/real.ps1 } else { ./.github/instalador/chica.ps1 }
+        run: ./.github/instalador/${{ matrix.cual }}.ps1
       - name: Guardar lo que se vio
         if: always()
         shell: bash
         run: |
           mkdir -p visto /tmp/v && cp -r visto /tmp/v/ && cd /tmp/v && git init -q -b v
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
-          git add -A && git commit -qm "Prueba del instalador" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" v:claude/project-thread-x0z6k0-visto
+          git add -A && git commit -qm "Prueba del instalador" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" v:claude/project-thread-x0z6k0-visto-${{ matrix.cual }}

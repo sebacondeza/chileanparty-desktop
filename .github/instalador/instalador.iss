@@ -188,7 +188,7 @@ begin
   Result := Peso(Hecho) + ' de ' + Peso(Total);
   if Rapidez > 20000 then begin
     Result := Result + Format('  ·  %.1f MB/s', [Rapidez / 1000000]); StringChangeEx(Result, '.', ',', True);
-    falta := (Total - Hecho) / Rapidez; n := Round(falta / 60);
+    falta := (Total - Hecho) * 1.0 / Rapidez; n := Round(falta / 60);
     if falta < 50 then Result := Result + '  ·  queda menos de 1 minuto'
     else if n <= 1 then Result := Result + '  ·  queda 1 minuto'
     else if n < 120 then Result := Result + Format('  ·  quedan %d minutos', [n])
@@ -229,10 +229,10 @@ begin
     end else if Estado = FALLA then begin
       Escribe(g, FTit, AlIzq, TxtFalla, 340, 472, 590, 44, AMARILLO);
       Escribe(g, FTxt, AlParr, TxtFalla2, 340, 512, 586, 50, GRIS);
-      Escribe(g, FTxt, AlDer, 'Cambiar carpeta', 766, 560, 160, 26, Enlace(2)); if BtnCarpeta.Focused then Subraya(g, 808, 583, 116);
+      Escribe(g, FTxt, AlDer, 'Cambiar carpeta', 766, 560, 160, 26, Enlace(2)); if BtnCarpeta.Focused then Subraya(g, 797, 583, 127);
     end else begin
       Escribe(g, FTxt, AlIzq, 'Queda en  ' + WizardDirValue, 340, 480, 440, 26, BLANCO);
-      Escribe(g, FTxt, AlDer, 'Cambiar carpeta', 786, 480, 140, 26, Enlace(2)); if BtnCarpeta.Focused then Subraya(g, 808, 503, 116);
+      Escribe(g, FTxt, AlDer, 'Cambiar carpeta', 786, 480, 140, 26, Enlace(2)); if BtnCarpeta.Focused then Subraya(g, 797, 503, 127);
       if Acceso then Pone(g, MarcaSi, 342, 511, 22, 22, 1) else Pone(g, MarcaNo, 342, 511, 22, 22, 1);
       Escribe(g, FTxt, AlIzq, 'Acceso directo en el escritorio', 370, 511, 400, 26, BLANCO); if BtnAcceso.Focused then Subraya(g, 373, 534, 222);
       if Conoce then Escribe(g, FMin, AlIzq, 'Última versión: ' + JuegoNombre + '  ·  baja ' + Peso(JuegoBytes) + '  ·  ocupa ' + Peso(JuegoOcupa), 340, 544, 586, 24, GRIS)
@@ -279,7 +279,7 @@ function AlBajar(const Url, FileName: String; const Progress, ProgressMax: Int64
 var t: Longword; r: Extended;
 begin
   ReintentoT := 0; t := GetTickCount;
-  Avance := (MideN + Progress) / Total; Hecho := MideN + Progress;
+  Avance := (MideN + Progress) * 1.0 / Total; Hecho := MideN + Progress;
   if t - MideT >= 1000 then begin
     { MideT y Cuenta miden la rapidez de a un segundo, suavizada }
     r := (Hecho - Cuenta) * 1000.0 / (t - MideT);
@@ -323,7 +323,7 @@ begin
     k := Pos('|', linea); nombre := Copy(linea, 1, k - 1); Delete(linea, 1, k); k := Pos('|', linea); tam := Entero64(Copy(linea, 1, k - 1)); sha := Copy(linea, k + 1, 64);
     ok := False;
     if FileSize64(dir + nombre, libre) and (libre = tam) then ok := CompareText(GetSHA256OfFile(dir + nombre), sha) = 0;
-    if ok then begin MideN := MideN + tam; Hecho := MideN; Avance := Hecho / Total; Cuenta := Hecho; MideT := GetTickCount; Dibuja; end;
+    if ok then begin MideN := MideN + tam; Hecho := MideN; Avance := Hecho * 1.0 / Total; Cuenta := Hecho; MideT := GetTickCount; Dibuja; end;
     intento := 0;
     while not ok do begin
       try

@@ -24,7 +24,7 @@ Dice "acceso : $(Test-Path "$([Environment]::GetFolderPath('Desktop'))\Chilean P
 $d = "$env:APPDATA\Godot\app_userdata\Chilean Party"; Dice "parche : $(Get-Content $d/parche.pck) $(Get-Content $d/parche.json)"
 if ((Get-FileHash "$app\ChileanParty.pck").Hash -ne (Get-FileHash falso/ChileanParty.pck).Hash) { throw 'Lo instalado no es igual' }
 # 3. desinstalar y en silencio
-$u = Start-Process "$app\unins000.exe" -ArgumentList '/VERYSILENT' -PassThru -Wait; Start-Sleep 3; Dice "desinstalado : $($u.ExitCode), queda carpeta: $(Test-Path $app)"
+$u = Start-Process "$app\unins000.exe" -ArgumentList '/VERYSILENT' -PassThru -Wait; Start-Sleep 3; Dice "desinstalado : $($u.ExitCode), queda: $(Get-ChildItem $app -Recurse -ErrorAction SilentlyContinue | ForEach-Object Name)"
 Stop-Process $s; $s = Servidor 200 0; Start-Sleep 1
 $p = Abre '7.log /VERYSILENT /SUPPRESSMSGBOXES'; Final $p 'en silencio' 90; Dice "en silencio quedó: $(Test-Path $app\ChileanParty.pck)"
 # 4. pantalla al 150 %, actualizando
